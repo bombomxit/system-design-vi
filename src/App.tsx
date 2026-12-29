@@ -1,217 +1,273 @@
 import { useEffect, useMemo, useState } from 'react'
-import { glossary, lessons, quiz, tracks } from './data'
-import type { Lesson } from './types'
+import content from 'virtual:content'
+import { SystemMap } from './SystemMap'
+import type { Lesson, Question, Track } from './types'
 
-type View = 'overview' | 'lessons' | 'matrix' | 'diagrams' | 'glossary' | 'quiz' | 'lesson'
-type Theme = 'dark' | 'light'
+const { tracks, lessons, glossary, resources } = content
+const repo = 'https://github.com/bombomxit/system-design-vi'
 
-const viewLabels: Record<Exclude<View, 'lesson'>, string> = {
-  overview: 'Tổng quan',
-  lessons: 'Bài toán có lời giải',
-  matrix: 'Ma trận lựa chọn',
-  diagrams: 'Thư viện sơ đồ',
-  glossary: 'Thuật ngữ',
-  quiz: 'Kiểm tra kiến thức',
+const pages = [
+  ['', 'Trang chủ'],
+  ['bai', 'Bài học'],
+  ['chon-pattern', 'Đang gặp gì?'],
+  ['thuat-ngu', 'Thuật ngữ'],
+  ['kiem-tra', 'Tự kiểm tra'],
+  ['kho-link', 'Kho link'],
+] as const
+
+const trackOf = (id: string) => tracks.find(track => track.id === id)!
+const trackStyle = (track: Track) => ({ '--line-light': track.light, '--line-dark': track.dark }) as React.CSSProperties
+const lessonTitle = (id: string) => lessons.find(lesson => lesson.id === id)?.title ?? ''
+
+/** Gõ "thanh toan" vẫn tìm ra "Thanh toán". */
+const plain = (text: string) => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd')
+const matches = (query: string, ...texts: (string | undefined)[]) => {
+  const haystack = plain(texts.filter(Boolean).join(' '))
+  return plain(query).split(/\s+/).every(word => haystack.includes(word))
 }
 
-const navItems = Object.entries(viewLabels) as [Exclude<View, 'lesson'>, string][]
+const readRoute = () => {
+  const [page = '', id = ''] = location.hash.replace(/^#\/?/, '').split('/')
+  return { page, id }
+}
 
-function loadProgress() {
+function load<T>(key: string, fallback: T): T {
   try {
-    return new Set<string>(JSON.parse(localStorage.getItem('architecture-studio-progress') ?? '[]'))
+    return JSON.parse(localStorage.getItem(key) ?? '') as T
   } catch {
-    return new Set<string>()
+    return fallback
   }
 }
+
+function save(key: string, value: unknown) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value))
+  } catch {
+    // Trình duyệt chặn lưu trữ thì vẫn học được, chỉ không nhớ tiến độ.
+  }
+}
+
+type Progress = { done: Set<string>; toggle: (id: string) => void }
 
 export default function App() {
-  const [view, setView] = useState<View>('overview')
-  const [selectedLesson, setSelectedLesson] = useState<Lesson>(lessons[0])
-  const [progress, setProgress] = useState<Set<string>>(loadProgress)
-  const [theme, setTheme] = useState<Theme>(() => localStorage.getItem('architecture-studio-theme') === 'light' ? 'light' : 'dark')
-  const [search, setSearch] = useState('')
-
-  useEffect(() => {
-    localStorage.setItem('architecture-studio-progress', JSON.stringify([...progress]))
-  }, [progress])
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme
-    localStorage.setItem('architecture-studio-theme', theme)
-  }, [theme])
-
-  const completed = progress.size
-  const openLesson = (lesson: Lesson) => {
-    setSelectedLesson(lesson)
-    setView('lesson')
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
-  const toggleComplete = (id: string) => setProgress(current => {
-    const next = new Set(current)
-    next.has(id) ? next.delete(id) : next.add(id)
-    return next
+  const [route, setRoute] = useState(readRoute)
+  const [dark, setDark] = useState(() => load<boolean | null>('sd-dark', null) ?? matchMedia('(prefers-color-scheme: dark)').matches)
+  const [done, setDone] = useState(() => {
+    const stored = load<unknown>('sd-done', [])
+    return new Set(Array.isArray(stored) ? stored.filter(id => lessons.some(lesson => lesson.id === id)) : [])
   })
 
-  return (
-    <div className="app-shell">
-      <a className="skip-link" href="#main-content">Bỏ qua điều hướng</a>
-      <aside className="sidebar" aria-label="Điều hướng học tập">
-        <button className="wordmark" onClick={() => setView('overview')} aria-label="Về trang tổng quan">
-          <span className="wordmark-mark">A/</span>
-          <span><b>Architecture</b><small>STUDIO · SELF-PACED</small></span>
-        </button>
+  useEffect(() => {
+    const onChange = () => {
+      setRoute(readRoute())
+      scrollTo(0, 0)
+      document.getElementById('noi-dung')?.focus({ preventScroll: true })
+    }
+    addEventListener('hashchange', onChange)
+    return () => removeEventListener('hashchange', onChange)
+  }, [])
+  useEffect(() => { document.documentElement.dataset.theme = dark ? 'dark' : 'light' }, [dark])
+  useEffect(() => save('sd-done', [...done]), [done])
 
-        <div className="progress-card" aria-label={`Đã hoàn thành ${completed} trên ${lessons.length} bài`}>
-          <div className="label-row"><span>TIẾN ĐỘ CỦA BẠN</span><b>{Math.round(completed / lessons.length * 100)}%</b></div>
-          <div className="progress-track"><span style={{ width: `${completed / lessons.length * 100}%` }} /></div>
-          <p>{completed}/{lessons.length} case study đã hoàn tất</p>
-        </div>
+  const lesson = route.page === 'bai' ? lessons.find(item => item.id === route.id) : undefined
+  const pageName = pages.find(([path]) => path === route.page)?.[1]
+  useEffect(() => {
+    document.title = `${lesson?.title ?? (route.page ? pageName ?? 'Không có trang này' : 'Học từ sự cố thật')} | System Design tiếng Việt`
+  }, [lesson, pageName, route.page])
 
-        <nav className="primary-nav" aria-label="Khu vực nội dung">
-          {navItems.map(([key, label]) => (
-            <button key={key} className={view === key ? 'active' : ''} onClick={() => setView(key)} aria-current={view === key ? 'page' : undefined}>
-              <span className="nav-index">{String(navItems.findIndex(([item]) => item === key) + 1).padStart(2, '0')}</span>{label}
-            </button>
-          ))}
-        </nav>
+  const progress: Progress = {
+    done,
+    toggle: id => setDone(current => {
+      const next = new Set(current)
+      if (!next.delete(id)) next.add(id)
+      return next
+    }),
+  }
 
-        <div className="track-list">
-          <p className="side-label">LỘ TRÌNH</p>
-          {tracks.map(track => {
-            const count = lessons.filter(lesson => lesson.trackId === track.id).length
-            const done = lessons.filter(lesson => lesson.trackId === track.id && progress.has(lesson.id)).length
-            return <button key={track.id} onClick={() => setView('lessons')}>
-              <i className={track.accent} /><span>{track.title}</span><b>{done}/{count}</b>
-            </button>
-          })}
-        </div>
-
-        <p className="sidebar-footer">LOCAL-FIRST · V0.1<br />Tiến độ chỉ lưu trong trình duyệt này.</p>
-      </aside>
-
-      <main className="main-content" id="main-content" tabIndex={-1}>
-        <header className="topbar">
-          <div className="crumb">ARCHITECTURE STUDIO <span>/</span> {view === 'lesson' ? selectedLesson.title : viewLabels[view]}</div>
-          <div className="topbar-actions">
-            <label className="searchbox"><span className="sr-only">Tìm kiếm bài học</span><input value={search} onChange={event => setSearch(event.target.value)} placeholder="Tìm case study" /></label>
-            <button className="utility-button" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>{theme === 'dark' ? 'Giao diện sáng' : 'Giao diện tối'}</button>
-            <button className="utility-button print-button" onClick={() => window.print()}>In trang</button>
-          </div>
-        </header>
-
-        {view === 'overview' && <Overview progress={progress} openLesson={openLesson} setView={setView} />}
-        {view === 'lessons' && <LessonIndex query={search} progress={progress} openLesson={openLesson} />}
-        {view === 'matrix' && <PatternMatrix openLesson={openLesson} />}
-        {view === 'diagrams' && <DiagramLibrary />}
-        {view === 'glossary' && <Glossary query={search} />}
-        {view === 'quiz' && <Quiz />}
-        {view === 'lesson' && <LessonDetail lesson={selectedLesson} isComplete={progress.has(selectedLesson.id)} toggleComplete={() => toggleComplete(selectedLesson.id)} />}
-      </main>
-    </div>
-  )
-}
-
-function Overview({ progress, openLesson, setView }: { progress: Set<string>, openLesson: (lesson: Lesson) => void, setView: (view: View) => void }) {
   return <>
-    <section className="hero">
-      <p className="eyebrow">ENGINEERING FIELD GUIDE · 2026</p>
-      <h1>Học kiến trúc từ<br /><em>quyết định thực tế.</em></h1>
-      <p className="hero-copy">Một không gian tự học cho team kỹ thuật: đọc tình huống, cân trade-off, vẽ luồng dữ liệu và tự kiểm tra tư duy trước khi vào production.</p>
-      <div className="hero-actions">
-        <button className="button primary" onClick={() => openLesson(lessons.find(lesson => !progress.has(lesson.id)) ?? lessons[0])}>Tiếp tục học <span>→</span></button>
-        <button className="button secondary" onClick={() => setView('matrix')}>Tra cứu pattern</button>
+    <a className="skip" href="#noi-dung" onClick={event => { event.preventDefault(); document.getElementById('noi-dung')?.focus() }}>Tới nội dung</a>
+    <header className="top">
+      <a className="brand" href="#/">System Design <span>tiếng Việt</span></a>
+      <nav aria-label="Các trang">
+        {pages.slice(1).map(([path, label]) => <a key={path} href={`#/${path}`} aria-current={route.page === path ? 'page' : undefined}>{label}</a>)}
+      </nav>
+      <div className="top-tools">
+        <button type="button" onClick={() => { setDark(!dark); save('sd-dark', !dark) }}>{dark ? 'Nền sáng' : 'Nền tối'}</button>
+        <a href={repo} target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
-      <div className="stat-row">
-        <span><b>{tracks.length}</b> tracks</span><span><b>{lessons.length}</b> case studies</span><span><b>{progress.size}</b> đã hoàn tất</span>
-      </div>
-    </section>
-
-    <section className="signal-bar" aria-label="Quy trình tự học">ĐỌC BÀI TOÁN <span>→</span> VẼ LUỒNG <span>→</span> CÂN TRADE-OFF <span>→</span> TỰ KIỂM TRA</section>
-
-    <section className="section-heading"><div><p className="eyebrow">START WITH A REAL CONSTRAINT</p><h2>Case study đang chờ</h2></div><button className="text-button" onClick={() => setView('lessons')}>Xem tất cả →</button></section>
-    <div className="feature-grid">
-      {lessons.slice(0, 3).map((lesson, index) => <article className="feature-card" key={lesson.id}>
-        <p className="card-number">0{index + 1} / {lesson.pattern}</p>
-        <h3>{lesson.title}</h3>
-        <p>{lesson.scenario}</p>
-        <button className="text-button" onClick={() => openLesson(lesson)}>Mở case study →</button>
-      </article>)}
-    </div>
-
-    <section className="section-heading track-heading"><div><p className="eyebrow">LEARNING MAP</p><h2>Đi theo vấn đề, không theo buzzword</h2></div></section>
-    <div className="track-grid">
-      {tracks.map(track => <article className="track-card" key={track.id}><i className={track.accent} /><p>{track.eyebrow}</p><h3>{track.title}</h3><span>{track.description}</span></article>)}
-    </div>
+    </header>
+    <main id="noi-dung" tabIndex={-1}>
+      {lesson ? <LessonPage key={lesson.id} lesson={lesson} progress={progress} />
+        : route.page === '' ? <Home progress={progress} />
+        : route.page === 'bai' && !route.id ? <LessonList progress={progress} />
+        : route.page === 'chon-pattern' ? <Symptoms />
+        : route.page === 'thuat-ngu' ? <Glossary />
+        : route.page === 'kiem-tra' ? <QuizPage />
+        : route.page === 'kho-link' ? <Resources />
+        : <div className="page"><h1>Không có trang này</h1><p className="lead">Link có thể đã đổi.</p><a className="button" href="#/bai">Xem các bài học</a></div>}
+    </main>
+    <footer className="bottom">
+      <p>Tiến độ chỉ lưu trên trình duyệt này.</p>
+      <p>Thấy chỗ sai hoặc muốn thêm bài? <a href={`${repo}/issues`} target="_blank" rel="noopener noreferrer">Mở issue trên GitHub</a></p>
+    </footer>
   </>
 }
 
-function LessonIndex({ query, progress, openLesson }: { query: string, progress: Set<string>, openLesson: (lesson: Lesson) => void }) {
-  const visible = useMemo(() => lessons.filter(lesson => `${lesson.title} ${lesson.pattern} ${lesson.scenario}`.toLowerCase().includes(query.toLowerCase())), [query])
-  return <section className="page-section">
-    <p className="eyebrow">CASE STUDY LIBRARY</p><h1>Bài toán có lời giải</h1><p className="page-intro">Mỗi bài buộc một quyết định kiến trúc vào bối cảnh cụ thể — dữ liệu, người dùng, failure mode và giới hạn vận hành.</p>
-    <div className="lesson-list">{visible.map(lesson => <article className="lesson-row" key={lesson.id}>
-      <div className={progress.has(lesson.id) ? 'completion done' : 'completion'} aria-label={progress.has(lesson.id) ? 'Đã hoàn thành' : 'Chưa hoàn thành'}>{progress.has(lesson.id) ? '✓' : ''}</div>
-      <div><p className="lesson-meta">{lesson.pattern} · {lesson.level} · {lesson.duration}</p><h2>{lesson.title}</h2><p>{lesson.scenario}</p></div>
-      <button className="row-button" onClick={() => openLesson(lesson)}>Đọc bài <span>→</span></button>
-    </article>)}</div>
-    {visible.length === 0 && <p className="empty-state">Không tìm thấy bài học phù hợp với “{query}”.</p>}
-  </section>
+function Home({ progress }: { progress: Progress }) {
+  const next = lessons.find(lesson => !progress.done.has(lesson.id))
+  return <div className="page home">
+    <header className="hero">
+      <h1>Tắt thử một khối, xem hệ thống hỏng ở đâu</h1>
+      <p className="lead">{lessons.length} bài system design tiếng Việt. Mỗi bài bắt đầu từ một sự cố, rồi mới nói tới pattern.</p>
+    </header>
+    <SystemMap lessonTitle={lessonTitle} />
+    <section className="routes" aria-labelledby="tuyen-hoc">
+      <div className="routes-head">
+        <h2 id="tuyen-hoc">{tracks.length} tuyến học</h2>
+        {next && <a className="button" href={`#/bai/${next.id}`}>{progress.done.size ? 'Học tiếp' : 'Bắt đầu bài đầu tiên'}</a>}
+      </div>
+      {tracks.map(track => <TrackLine key={track.id} track={track} progress={progress} />)}
+    </section>
+  </div>
 }
 
-function PatternMatrix({ openLesson }: { openLesson: (lesson: Lesson) => void }) {
-  const rows = [
-    ['Tác vụ dài, nhiều bước', 'Pipes & filters', 'Video processing', 'video-pipeline'],
-    ['Giao dịch nhiều dịch vụ', 'Saga', 'Booking travel', 'booking-saga'],
-    ['Ghi dữ liệu và phát event', 'Transactional outbox', 'Order event', 'outbox'],
-    ['Dependency chậm hoặc lỗi', 'Circuit breaker', 'Partner quote', 'circuit-breaker'],
-    ['Request timeout không rõ kết quả', 'Idempotency + retry', 'Payment', 'payments-retry'],
-  ]
-  return <section className="page-section"><p className="eyebrow">DECISION SUPPORT</p><h1>Ma trận lựa chọn</h1><p className="page-intro">Đây không phải công thức. Nó là điểm bắt đầu để gọi đúng câu hỏi trước khi chọn pattern.</p>
-    <div className="matrix" role="table" aria-label="Ma trận vấn đề và pattern">
-      <div className="matrix-head" role="row"><span>Triệu chứng</span><span>Pattern khởi đầu</span><span>Tình huống</span><span /></div>
-      {rows.map(([symptom, pattern, context, id]) => <div className="matrix-row" role="row" key={id}><strong>{symptom}</strong><span className="pattern-pill">{pattern}</span><span>{context}</span><button onClick={() => openLesson(lessons.find(lesson => lesson.id === id)!) }>Đọc →</button></div>)}
-    </div>
-    <p className="note">Gợi ý: luôn kiểm tra contract, tính nhất quán, cost vận hành và khả năng quan sát trước khi áp dụng một pattern.</p>
-  </section>
-}
-
-function DiagramLibrary() {
-  return <section className="page-section"><p className="eyebrow">VISUAL REFERENCE</p><h1>Thư viện sơ đồ</h1><p className="page-intro">Một sơ đồ tham chiếu để đọc đường request, đường event và các điểm cần quan sát.</p>
-    <figure className="diagram-card"><figcaption><span>REFERENCE FLOW</span><b>Đơn hàng có CQRS + Outbox</b></figcaption><div className="architecture-diagram" aria-label="Web chuyển request qua API và Domain tới database; database phát event tới broker, workers và read model">
-      <div className="node client">Web / Mobile</div><div className="arrow">→</div><div className="node api">BFF / API</div><div className="arrow">→</div><div className="node domain">Order domain</div><div className="arrow">→</div><div className="node database">Postgres + outbox</div>
-      <div className="event-line">EVENT STREAM ↓</div><div className="node broker">Broker</div><div className="arrow">→</div><div className="node worker">Workers + DLQ</div><div className="arrow">→</div><div className="node read">Read model</div>
-    </div><p>Một request ghi đi qua domain để bảo vệ invariant. Khi transaction bền vững, relay phát event để tách worker và read model khỏi latency của request ban đầu.</p></figure>
-    <div className="diagram-notes"><article><b>Đường đồng bộ</b><span>Web → BFF → Domain → Database</span></article><article><b>Đường bất đồng bộ</b><span>Outbox → Broker → Worker / projection</span></article><article><b>Tín hiệu vận hành</b><span>Đo latency, error rate và độ trễ event ở từng chặng.</span></article></div>
-  </section>
-}
-
-function Glossary({ query }: { query: string }) {
-  const visible = glossary.filter(([term, meaning]) => `${term} ${meaning}`.toLowerCase().includes(query.toLowerCase()))
-  return <section className="page-section"><p className="eyebrow">SHARED LANGUAGE</p><h1>Thuật ngữ</h1><p className="page-intro">Một từ điển ngắn để cả team dùng chung ngôn ngữ khi nói về hệ thống.</p><dl className="glossary-list">{visible.map(([term, meaning]) => <div key={term}><dt>{term}</dt><dd>{meaning}</dd></div>)}</dl></section>
-}
-
-function Quiz() {
-  const [answers, setAnswers] = useState<Record<number, number>>({})
-  const [submitted, setSubmitted] = useState(false)
-  const score = quiz.reduce((total, item, index) => total + (answers[index] === item.answer ? 1 : 0), 0)
-  return <section className="page-section quiz-page"><p className="eyebrow">KNOWLEDGE CHECK</p><h1>Tự kiểm tra</h1><p className="page-intro">Không cần nhớ định nghĩa. Hãy chọn phản ứng an toàn nhất trước một tình huống thực tế.</p>
-    {quiz.map((item, index) => <fieldset className="quiz-card" key={item.question}><legend><span>0{index + 1}</span>{item.question}</legend>{item.choices.map((choice, choiceIndex) => {
-      const isCorrect = submitted && choiceIndex === item.answer
-      const isWrong = submitted && answers[index] === choiceIndex && !isCorrect
-      return <label key={choice} className={isCorrect ? 'correct' : isWrong ? 'wrong' : ''}><input type="radio" name={`question-${index}`} checked={answers[index] === choiceIndex} onChange={() => setAnswers(current => ({ ...current, [index]: choiceIndex }))} />{choice}</label>
-    })}{submitted && <p className="explanation">{item.explanation}</p>}</fieldset>)}
-    {submitted && <div className="quiz-result">Kết quả: <b>{score}/{quiz.length}</b>. {score === quiz.length ? 'Tư duy rất chắc.' : 'Đọc phần giải thích, rồi thử lại.'}</div>}
-    <button className="button primary" onClick={() => setSubmitted(true)} disabled={Object.keys(answers).length !== quiz.length}>Chấm kết quả</button>
-  </section>
-}
-
-function LessonDetail({ lesson, isComplete, toggleComplete }: { lesson: Lesson, isComplete: boolean, toggleComplete: () => void }) {
-  const track = tracks.find(item => item.id === lesson.trackId)!
-  return <article className="lesson-detail"><header className="lesson-hero"><p className="eyebrow">{track.eyebrow} · {lesson.pattern}</p><h1>{lesson.title}</h1><p>{lesson.scenario}</p><div className="lesson-meta-row"><span>{lesson.duration}</span><span>{lesson.level}</span><span>Case study</span></div></header>
-    <section className="learning-outcome"><p>SAU BÀI NÀY</p><b>{lesson.outcome}</b></section>
-    <section className="reading-section"><p className="eyebrow">01 · BỐI CẢNH</p><h2>Điều gì đang thực sự khó?</h2><p>{lesson.problem}</p></section>
-    <section className="decision-card"><p>ARCHITECTURAL DECISION</p><h2>{lesson.decision}</h2><div><span>Ràng buộc</span><span>Failure mode</span><span>Trade-off</span><span>Observability</span></div></section>
-    <section className="reading-section"><p className="eyebrow">02 · GỢI Ý THẢO LUẬN</p><h2>Đừng dừng ở sơ đồ đẹp</h2><p>Trước khi chọn công nghệ, hãy viết lại contract giữa các thành phần: dữ liệu nào là nguồn thẩm quyền, thao tác nào được gửi lại, và chuyện gì sẽ xảy ra khi dependency không phản hồi.</p></section>
-    <footer className="lesson-finish"><div><p>HOÀN TẤT BÀI HỌC</p><b>{isComplete ? 'Đã ghi nhận tiến độ' : 'Sẵn sàng chuyển bài này vào danh sách đã học?'}</b></div><button className={isComplete ? 'button secondary' : 'button primary'} onClick={toggleComplete}>{isComplete ? 'Bỏ đánh dấu' : 'Đánh dấu hoàn tất'}</button></footer>
+function TrackLine({ track, progress }: { track: Track; progress: Progress }) {
+  const items = lessons.filter(lesson => lesson.track === track.id)
+  return <article className="route" style={trackStyle(track)}>
+    <header>
+      <h3>{track.title}</h3>
+      <p>{track.description}</p>
+      <small>{items.filter(item => progress.done.has(item.id)).length}/{items.length} bài đã học</small>
+    </header>
+    <ol>{items.map(item => <li key={item.id} className={progress.done.has(item.id) ? 'done' : ''}>
+      <a href={`#/bai/${item.id}`}>{item.title}{progress.done.has(item.id) && <span className="sr">, đã học</span>}</a>
+    </li>)}</ol>
   </article>
+}
+
+function Search({ value, onChange, label }: { value: string; onChange: (value: string) => void; label: string }) {
+  return <input className="search" type="search" value={value} onChange={event => onChange(event.target.value)} placeholder={label} aria-label={label} />
+}
+
+function TrackFilter({ value, onChange, extra }: { value: string; onChange: (value: string) => void; extra?: string }) {
+  return <div className="filter" role="group" aria-label="Lọc theo tuyến">
+    <button type="button" aria-pressed={!value} onClick={() => onChange('')}>Tất cả</button>
+    {tracks.map(track => <button key={track.id} type="button" style={trackStyle(track)} className="tinted" aria-pressed={value === track.id} onClick={() => onChange(track.id)}>{track.title}</button>)}
+    {extra && <button type="button" aria-pressed={value === 'moi'} onClick={() => onChange('moi')}>{extra}</button>}
+  </div>
+}
+
+function LessonList({ progress }: { progress: Progress }) {
+  const [query, setQuery] = useState('')
+  const [track, setTrack] = useState('')
+  const visible = useMemo(() => lessons.filter(item => (!track || item.track === track) && matches(query, item.title, item.pattern, item.scenario, item.symptom)), [query, track])
+  return <div className="page">
+    <h1>Bài học</h1>
+    <p className="lead">Đọc theo tuyến, hoặc nhảy thẳng tới chuyện bạn đang gặp.</p>
+    <div className="tools"><Search value={query} onChange={setQuery} label="Tìm bài, gõ không dấu cũng được" /><TrackFilter value={track} onChange={setTrack} /></div>
+    {visible.length ? <ul className="cards">{visible.map(item => <li key={item.id} style={trackStyle(trackOf(item.track))}>
+      <a href={`#/bai/${item.id}`}>
+        <span className="card-top"><b>{item.pattern}</b>{progress.done.has(item.id) ? <i>Đã học</i> : <span>{item.minutes} phút đọc</span>}</span>
+        <h2>{item.title}</h2>
+        <p>{item.scenario}</p>
+        <small>{trackOf(item.track).title}, {item.level.toLowerCase()}</small>
+      </a>
+    </li>)}</ul> : <p className="empty">Chưa có bài nào khớp. Thử từ ngắn hơn, như “cache” hoặc “thanh toan”.</p>}
+  </div>
+}
+
+function LessonPage({ lesson, progress }: { lesson: Lesson; progress: Progress }) {
+  const track = trackOf(lesson.track)
+  const siblings = lessons.filter(item => item.track === lesson.track)
+  const next = lessons[lessons.indexOf(lesson) + 1]
+  const done = progress.done.has(lesson.id)
+  return <div className="reader" style={trackStyle(track)}>
+    <nav className="reader-line" aria-label={`Các bài trong tuyến ${track.title}`}>
+      <h2>{track.title}</h2>
+      <ol>{siblings.map(item => <li key={item.id} className={progress.done.has(item.id) ? 'done' : ''}><a href={`#/bai/${item.id}`} aria-current={item.id === lesson.id ? 'page' : undefined}>{item.title}</a></li>)}</ol>
+    </nav>
+    <article className="lesson">
+      <header>
+        <p className="lesson-meta"><b>{lesson.pattern}</b><span>{lesson.level}</span><span>{lesson.minutes} phút đọc</span>{lesson.draft && <span>Bản nháp</span>}</p>
+        <h1>{lesson.title}</h1>
+        <p className="lead">{lesson.scenario}</p>
+        <p className="verdict"><b>Chốt lại</b>{lesson.decision}</p>
+      </header>
+      {/* HTML này sinh từ Markdown trong repo lúc build, thẻ HTML thô đã bị vô hiệu. */}
+      <div className="prose" dangerouslySetInnerHTML={{ __html: lesson.html }} />
+      {lesson.quiz.length > 0 && <section className="lesson-quiz"><h2>Tự kiểm tra</h2>{lesson.quiz.map(item => <Quiz key={item.question} item={item} />)}</section>}
+      <footer>
+        <button type="button" className={done ? 'button quiet' : 'button'} aria-pressed={done} onClick={() => progress.toggle(lesson.id)}>{done ? 'Bỏ đánh dấu đã học' : 'Đánh dấu đã học'}</button>
+        {next && <a className="button quiet" href={`#/bai/${next.id}`}>Bài sau: {next.title}</a>}
+        <a className="edit" href={`${repo}/edit/main/content/lessons/${lesson.id}.md`} target="_blank" rel="noopener noreferrer">Sửa bài này trên GitHub</a>
+      </footer>
+    </article>
+  </div>
+}
+
+function Quiz({ item }: { item: Question }) {
+  const [picked, setPicked] = useState<number>()
+  return <fieldset className="quiz">
+    <legend>{item.question}</legend>
+    {item.choices.map((choice, index) => {
+      const result = picked === undefined ? '' : index === item.answer ? 'right' : index === picked ? 'wrong' : ''
+      return <button key={choice} type="button" className={result} aria-pressed={picked === index} onClick={() => setPicked(index)}>
+        {choice}{result && <span>{result === 'right' ? 'Đúng' : 'Chưa đúng'}</span>}
+      </button>
+    })}
+    <p aria-live="polite">{picked !== undefined && item.explanation}</p>
+  </fieldset>
+}
+
+function Symptoms() {
+  const [query, setQuery] = useState('')
+  const visible = lessons.filter(item => matches(query, item.symptom, item.pattern, item.decision))
+  return <div className="page">
+    <h1>Bạn đang gặp chuyện gì?</h1>
+    <p className="lead">Tìm dòng giống nhất với chuyện của bạn. Pattern bên cạnh là chỗ bắt đầu, chưa phải đáp án.</p>
+    <div className="tools"><Search value={query} onChange={setQuery} label="Tìm triệu chứng, ví dụ: chậm" /></div>
+    {visible.length ? <ul className="symptoms">{visible.map(item => <li key={item.id} style={trackStyle(trackOf(item.track))}>
+      <a href={`#/bai/${item.id}`}><b>{item.symptom}</b><span className="tag">{item.pattern}</span><p>{item.decision}</p></a>
+    </li>)}</ul> : <p className="empty">Chưa có triệu chứng này. Thử từ khác, hoặc mở issue để góp thêm bài.</p>}
+  </div>
+}
+
+function Glossary() {
+  const [query, setQuery] = useState('')
+  const visible = useMemo(() => glossary.filter(item => matches(query, item.term, item.meaning)).sort((a, b) => a.term.localeCompare(b.term, 'vi')), [query])
+  return <div className="page">
+    <h1>Thuật ngữ</h1>
+    <p className="lead">Mỗi từ một câu, đủ để theo kịp cuộc họp.</p>
+    <div className="tools"><Search value={query} onChange={setQuery} label="Tìm thuật ngữ" /></div>
+    {visible.length ? <dl className="terms">{visible.map(item => <div key={item.term}><dt>{item.term}</dt><dd>{item.meaning}</dd></div>)}</dl> : <p className="empty">Chưa có từ này trong danh sách.</p>}
+  </div>
+}
+
+function QuizPage() {
+  const [track, setTrack] = useState('')
+  const visible = lessons.filter(item => item.quiz.length && (!track || item.track === track))
+  return <div className="page">
+    <h1>Tự kiểm tra</h1>
+    <p className="lead">Chọn cách làm an toàn nhất. Bấm là thấy giải thích ngay.</p>
+    <div className="tools"><TrackFilter value={track} onChange={setTrack} /></div>
+    <div className="quizzes">{visible.map(item => <section key={item.id} style={trackStyle(trackOf(item.track))}>
+      {item.quiz.map(question => <Quiz key={question.question} item={question} />)}
+      <a href={`#/bai/${item.id}`}>Xem bài: {item.title}</a>
+    </section>)}</div>
+  </div>
+}
+
+function Resources() {
+  const [query, setQuery] = useState('')
+  const [track, setTrack] = useState('')
+  const hasNew = resources.some(item => !item.track)
+  const visible = resources.filter(item => (!track || (track === 'moi' ? !item.track : item.track === track)) && matches(query, item.title, item.note, item.url))
+  return <div className="page">
+    <h1>Kho link</h1>
+    <p className="lead">{resources.length} nguồn đáng đọc, ưu tiên tài liệu gốc của tác giả.</p>
+    <div className="tools"><Search value={query} onChange={setQuery} label="Tìm trong kho link" /><TrackFilter value={track} onChange={setTrack} extra={hasNew ? 'Mới thêm' : undefined} /></div>
+    {visible.length ? <ul className="links">{visible.map(item => <li key={item.url} style={item.track ? trackStyle(trackOf(item.track)) : undefined}>
+      <a href={item.url} target="_blank" rel="noopener noreferrer"><b>{item.title}</b>{item.note && <p>{item.note}</p>}<small>{new URL(item.url).hostname.replace(/^www\./, '')}{item.lang === 'vi' && ', tiếng Việt'}</small></a>
+    </li>)}</ul> : <p className="empty">Không có link nào khớp.</p>}
+  </div>
 }
