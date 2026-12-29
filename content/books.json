@@ -1,0 +1,117 @@
+[
+  {
+    "title": "Fundamentals of Software Architecture",
+    "author": "Mark Richards và Neal Ford",
+    "url": "https://fundamentalsofsoftwarearchitecture.com/",
+    "note": "Bắt đầu ở đây nếu bạn vừa chuyển từ viết code sang quyết định kiến trúc.",
+    "topics": [
+      { "title": "Nghĩ như người làm kiến trúc: cái gì cũng có giá", "lessons": ["quality-attributes", "decision-record"] },
+      { "title": "Chia mô-đun và đo độ dính", "lessons": ["coupling"] },
+      { "title": "Chọn, đo và giữ các phẩm chất của hệ thống", "lessons": ["quality-attributes", "fitness-function"] },
+      { "title": "Tìm ra các thành phần", "lessons": ["service-boundaries"] },
+      { "title": "Một khối hay phân tán", "lessons": ["monolith-or-microservices"] },
+      { "title": "Kiến trúc phân lớp", "lessons": ["layered-architecture"] },
+      { "title": "Kiến trúc đường ống", "lessons": ["video-pipeline"] },
+      { "title": "Lõi nhỏ và plugin", "lessons": ["plugin-architecture"] },
+      { "title": "Vài service lớn", "lessons": ["service-based"] },
+      { "title": "Kiến trúc hướng sự kiện", "lessons": ["sync-or-async", "orchestration-choreography", "event-contract"] },
+      { "title": "Giữ dữ liệu trong bộ nhớ để chịu tải đột ngột", "lessons": ["space-based"] },
+      { "title": "Bài học từ SOA: dùng chung quá tay", "lessons": ["distributed-monolith"] },
+      { "title": "Microservices", "lessons": ["service-boundaries", "distributed-monolith"] },
+      { "title": "Chọn kiểu kiến trúc", "lessons": ["choose-style"] },
+      { "title": "Ghi lại quyết định", "lessons": ["decision-record"] },
+      { "title": "Tìm rủi ro cùng cả đội", "lessons": ["risk-storming"] },
+      { "title": "Vẽ và trình bày sơ đồ", "lessons": ["architecture-diagram"] },
+      { "title": "Làm việc với các nhóm", "lessons": ["conway-law", "golden-path"] },
+      { "title": "Thương lượng, dẫn dắt và phát triển nghề", "lessons": [] }
+    ]
+  },
+  {
+    "title": "Building Microservices",
+    "author": "Sam Newman",
+    "url": "https://samnewman.io/books/building_microservices_2nd_edition/",
+    "note": "Cuốn thực tế nhất về chia service, nối lại và vận hành.",
+    "topics": [
+      { "title": "Microservices là gì, khi nào không nên", "lessons": ["monolith-or-microservices", "distributed-monolith"] },
+      { "title": "Tìm ranh giới theo nghiệp vụ", "lessons": ["service-boundaries", "coupling"] },
+      { "title": "Tách dần từ một khối", "lessons": ["strangler-fig", "shared-database"] },
+      { "title": "Các kiểu giao tiếp", "lessons": ["sync-or-async"] },
+      { "title": "Làm phần giao tiếp: hợp đồng, phiên bản, tìm nhau", "lessons": ["event-contract", "api-versioning", "service-discovery", "service-mesh"] },
+      { "title": "Quy trình đi qua nhiều service", "lessons": ["booking-saga", "orchestration-choreography"] },
+      { "title": "Build", "lessons": ["docker-image", "golden-path"] },
+      { "title": "Deploy", "lessons": ["graceful-shutdown", "canary-release", "feature-flag", "infrastructure-as-code"] },
+      { "title": "Kiểm thử", "lessons": ["contract-test"] },
+      { "title": "Nhìn được bên trong", "lessons": ["observability", "distributed-tracing"] },
+      { "title": "Bảo mật", "lessons": ["secret-rotation", "zero-trust", "oauth-login", "jwt-and-ownership"] },
+      { "title": "Chịu lỗi", "lessons": ["timeout-budget", "circuit-breaker", "bulkhead", "chaos-drill"] },
+      { "title": "Mở rộng", "lessons": ["cache-aside", "autoscaling", "hot-partition", "cqrs"] },
+      { "title": "Giao diện", "lessons": ["micro-frontend", "api-gateway-bff"] },
+      { "title": "Tổ chức nhóm", "lessons": ["conway-law"] },
+      { "title": "Kiến trúc thay đổi dần", "lessons": ["fitness-function", "decision-record"] }
+    ]
+  },
+  {
+    "title": "Designing Data-Intensive Applications",
+    "author": "Martin Kleppmann",
+    "url": "https://dataintensive.net/",
+    "note": "Đọc chậm. Mỗi chương giải thích vì sao database cư xử như vậy.",
+    "topics": [
+      { "title": "Tin cậy, mở rộng, dễ bảo trì", "lessons": ["quality-attributes", "observability"] },
+      { "title": "Mô hình dữ liệu: bảng, tài liệu, đồ thị", "lessons": ["data-model"] },
+      { "title": "Dữ liệu nằm trên đĩa ra sao", "lessons": ["storage-engine", "postgres-index"] },
+      { "title": "Đổi khuôn dữ liệu mà không hỏng bên cũ", "lessons": ["event-contract", "zero-downtime-migration"] },
+      { "title": "Sao chép", "lessons": ["replication-lag", "failover-split-brain", "quorum"] },
+      { "title": "Phân mảnh", "lessons": ["hot-partition", "consistent-hashing"] },
+      { "title": "Giao dịch", "lessons": ["write-skew"] },
+      { "title": "Mạng, đồng hồ và những thứ không tin được", "lessons": ["clock-skew", "timeout-budget"] },
+      { "title": "Nhất quán và đồng thuận", "lessons": ["quorum", "failover-split-brain", "unique-id"] },
+      { "title": "Xử lý theo mẻ", "lessons": ["replay-stream"] },
+      { "title": "Xử lý theo dòng", "lessons": ["outbox", "message-ordering", "queue-backpressure", "replay-stream"] },
+      { "title": "Ghép nhiều hệ dữ liệu lại", "lessons": ["cqrs", "event-sourcing"] }
+    ]
+  },
+  {
+    "title": "System Design Interview",
+    "author": "Alex Xu",
+    "url": "https://bytebytego.com/",
+    "note": "Bộ đề hay gặp khi phỏng vấn. Tự làm trước rồi mới đọc lời giải.",
+    "topics": [
+      { "title": "Từ một máy tới hàng triệu người dùng", "lessons": ["stateless-servers", "cache-aside", "cdn-cache", "hot-partition"] },
+      { "title": "Ước lượng nhanh", "lessons": ["interview-frame", "url-shortener"] },
+      { "title": "Khung trả lời", "lessons": ["interview-frame"] },
+      { "title": "Giới hạn số lần gọi", "lessons": ["rate-limiter"] },
+      { "title": "Vòng băm", "lessons": ["consistent-hashing"] },
+      { "title": "Kho khóa và giá trị", "lessons": ["quorum", "storage-engine"] },
+      { "title": "Sinh mã không trùng", "lessons": ["unique-id"] },
+      { "title": "Rút gọn link", "lessons": ["url-shortener"] },
+      { "title": "Thu thập trang web", "lessons": ["web-crawler"] },
+      { "title": "Hệ thống thông báo", "lessons": ["notification"] },
+      { "title": "Bảng tin", "lessons": ["news-feed"] },
+      { "title": "Chat", "lessons": ["chat"] },
+      { "title": "Gợi ý khi gõ", "lessons": ["autocomplete"] },
+      { "title": "Xem video", "lessons": ["video-pipeline"] },
+      { "title": "Lưu và đồng bộ file", "lessons": ["file-sync"] }
+    ]
+  },
+  {
+    "title": "Danh mục pattern microservices",
+    "author": "Chris Richardson",
+    "url": "https://microservices.io/patterns/",
+    "note": "Không cần đọc từ đầu. Gặp chuyện nào thì tra nhóm đó.",
+    "topics": [
+      { "title": "Chia service", "lessons": ["service-boundaries", "strangler-fig"] },
+      { "title": "Dữ liệu của ai người đó giữ", "lessons": ["shared-database"] },
+      { "title": "Giao dịch qua nhiều service", "lessons": ["booking-saga", "outbox"] },
+      { "title": "Truy vấn từ nhiều nơi", "lessons": ["api-composition", "cqrs", "event-sourcing"] },
+      { "title": "Cửa vào từ bên ngoài", "lessons": ["api-gateway-bff", "rate-limiter", "api-versioning"] },
+      { "title": "Tìm nhau", "lessons": ["service-discovery", "service-mesh"] },
+      { "title": "Nối với hệ thống cũ", "lessons": ["anti-corruption-layer"] },
+      { "title": "Chịu lỗi", "lessons": ["circuit-breaker", "payments-retry", "poison-message"] },
+      { "title": "Bảo mật", "lessons": ["jwt-and-ownership", "multi-tenant"] },
+      { "title": "Quan sát", "lessons": ["observability", "distributed-tracing"] },
+      { "title": "Kiểm thử", "lessons": ["contract-test"] },
+      { "title": "Triển khai", "lessons": ["docker-image", "canary-release"] },
+      { "title": "Giao diện", "lessons": ["micro-frontend", "api-composition"] }
+    ]
+  }
+]

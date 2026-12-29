@@ -1,88 +1,324 @@
 [
   {
-    "url": "https://claude.dev/blog/rethinking-claude-code-best-practices/",
-    "title": "Rethinking Claude Code best practices",
-    "track": "ops",
-    "lang": "en",
-    "note": "Cách để AI làm việc lâu mà vẫn an toàn: chặn quyền, hộp cát, test, duyệt chéo."
-  },
-  {
-    "url": "https://github.com/LazyProgramerPro/docker-tranning",
-    "title": "Docker Training",
-    "track": "ops",
-    "lang": "vi",
-    "note": "Repo thực hành từ chạy container đầu tiên đến Docker Compose và database."
-  },
-  {
-    "url": "https://malleable-skull-2a1.notion.site/PostgreSQL-d4e11025d06245609f9d5a37863889f7",
-    "title": "Ghi chép PostgreSQL",
-    "track": "data",
-    "lang": "vi",
-    "note": "Bắt đầu từ con số không: tạo bảng, thêm dữ liệu, câu truy vấn đầu tiên."
-  },
-  {
     "url": "https://fundamentalsofsoftwarearchitecture.com/",
     "title": "Fundamentals of Software Architecture",
-    "track": "foundation",
+    "track": "architecture",
     "lang": "en",
     "note": "Sách của Mark Richards và Neal Ford. Nên đọc khi bắt đầu làm kiến trúc."
   },
   {
-    "url": "https://samnewman.io/books/building_microservices_2nd_edition/",
-    "title": "Building Microservices",
-    "track": "foundation",
-    "lang": "en",
-    "note": "Sách của Sam Newman về chia service, tích hợp và vận hành."
-  },
-  {
-    "url": "https://dataintensive.net/",
-    "title": "Designing Data-Intensive Applications",
-    "track": "data",
-    "lang": "en",
-    "note": "Sách của Martin Kleppmann. Khó nhưng đáng, nên đọc từng chương."
-  },
-  {
-    "url": "https://github.com/donnemartin/system-design-primer",
-    "title": "System Design Primer",
-    "track": "foundation",
-    "lang": "en",
-    "note": "Tổng hợp rất rộng, có phần ước lượng tải và bài mẫu."
-  },
-  {
     "url": "https://martinfowler.com/bliki/MonolithFirst.html",
     "title": "Monolith First",
-    "track": "foundation",
+    "track": "architecture",
     "lang": "en",
     "note": "Vì sao nên bắt đầu bằng một khối."
   },
   {
+    "url": "https://adr.github.io/",
+    "title": "Các mẫu ADR",
+    "track": "architecture",
+    "lang": "en",
+    "note": "Nhiều mẫu viết quyết định kiến trúc, chọn mẫu ngắn nhất."
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/pipes-and-filters",
+    "title": "Pipes and Filters",
+    "track": "architecture",
+    "lang": "en"
+  },
+  {
+    "url": "https://martinfowler.com/bliki/PresentationDomainDataLayering.html",
+    "title": "Presentation Domain Data Layering",
+    "track": "architecture",
+    "lang": "en",
+    "note": "Martin Fowler nói khi nào nên chia lớp, khi nào nên chia theo tính năng."
+  },
+  {
+    "url": "https://connascence.io/",
+    "title": "Connascence",
+    "track": "architecture",
+    "lang": "en",
+    "note": "Bảng xếp hạng các kiểu dính nhau, từ nhẹ tới nặng."
+  },
+  {
+    "url": "https://code.visualstudio.com/api",
+    "title": "VS Code Extension API",
+    "track": "architecture",
+    "lang": "en",
+    "note": "Một hệ plugin lớn đang chạy thật, xem họ chia lõi và phần mở rộng ra sao."
+  },
+  {
+    "url": "https://martinfowler.com/bliki/MicroservicePremium.html",
+    "title": "Microservice Premium",
+    "track": "architecture",
+    "lang": "en",
+    "note": "Cái giá phải trả khi tách service, và lúc nào nó mới đáng."
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling",
+    "title": "Queue-Based Load Leveling",
+    "track": "architecture",
+    "lang": "en",
+    "note": "Dùng hàng đợi để san bằng lúc đông."
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/",
+    "title": "Architecture styles",
+    "track": "architecture",
+    "lang": "en",
+    "note": "So sánh các kiểu kiến trúc, có bảng được và mất."
+  },
+  {
+    "url": "https://github.com/sverweij/dependency-cruiser",
+    "title": "dependency-cruiser",
+    "track": "architecture",
+    "lang": "en",
+    "note": "Chặn import sai lớp trong dự án JavaScript và TypeScript."
+  },
+  {
+    "url": "https://www.archunit.org/",
+    "title": "ArchUnit",
+    "track": "architecture",
+    "lang": "en",
+    "note": "Viết luật kiến trúc thành test cho Java."
+  },
+  {
+    "url": "https://riskstorming.com/",
+    "title": "Risk-storming",
+    "track": "architecture",
+    "lang": "en",
+    "note": "Cách cả đội cùng tìm rủi ro trên một sơ đồ."
+  },
+  {
+    "url": "https://c4model.com/",
+    "title": "C4 model",
+    "track": "architecture",
+    "lang": "en",
+    "note": "Bốn mức sơ đồ, mỗi mức cho một nhóm người đọc."
+  },
+  {
+    "url": "https://martinfowler.com/bliki/ConwaysLaw.html",
+    "title": "Conway's Law",
+    "track": "architecture",
+    "lang": "en",
+    "note": "Vì sao hệ thống hay giống sơ đồ tổ chức."
+  },
+  {
+    "url": "https://teamtopologies.com/key-concepts",
+    "title": "Team Topologies",
+    "track": "architecture",
+    "lang": "en",
+    "note": "Bốn kiểu nhóm và ba cách làm việc với nhau."
+  },
+  {
+    "url": "https://samnewman.io/books/building_microservices_2nd_edition/",
+    "title": "Building Microservices",
+    "track": "microservices",
+    "lang": "en",
+    "note": "Sách của Sam Newman về chia service, tích hợp và vận hành."
+  },
+  {
     "url": "https://martinfowler.com/bliki/BoundedContext.html",
     "title": "Bounded Context",
-    "track": "foundation",
+    "track": "microservices",
     "lang": "en"
   },
   {
     "url": "https://martinfowler.com/bliki/StranglerFigApplication.html",
     "title": "Strangler Fig",
-    "track": "foundation",
+    "track": "microservices",
     "lang": "en"
   },
   {
-    "url": "https://adr.github.io/",
-    "title": "Các mẫu ADR",
-    "track": "foundation",
+    "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/backends-for-frontends",
+    "title": "Backends for Frontends",
+    "track": "microservices",
+    "lang": "en"
+  },
+  {
+    "url": "https://microservices.io/patterns/apigateway.html",
+    "title": "API Gateway",
+    "track": "microservices",
+    "lang": "en"
+  },
+  {
+    "url": "https://microservices.io/patterns/",
+    "title": "Danh mục pattern microservices",
+    "track": "microservices",
     "lang": "en",
-    "note": "Nhiều mẫu viết quyết định kiến trúc, chọn mẫu ngắn nhất."
+    "note": "Chris Richardson gom các pattern theo từng nhóm vấn đề. Nên lưu lại để tra."
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/messaging",
+    "title": "Asynchronous messaging options",
+    "track": "microservices",
+    "lang": "en",
+    "note": "Phân biệt lệnh và sự kiện, chọn loại hàng đợi."
+  },
+  {
+    "url": "https://microservices.io/patterns/data/database-per-service.html",
+    "title": "Database per service",
+    "track": "microservices",
+    "lang": "en",
+    "note": "Vì sao mỗi service giữ dữ liệu riêng."
+  },
+  {
+    "url": "https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html",
+    "title": "Schema Evolution and Compatibility",
+    "track": "microservices",
+    "lang": "en",
+    "note": "Các mức tương thích khi đổi khuôn sự kiện."
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/choreography",
+    "title": "Choreography",
+    "track": "microservices",
+    "lang": "en",
+    "note": "Để các service tự phối hợp qua sự kiện, và khi nào không nên."
+  },
+  {
+    "url": "https://microservices.io/patterns/data/api-composition.html",
+    "title": "API Composition",
+    "track": "microservices",
+    "lang": "en",
+    "note": "Gộp dữ liệu từ nhiều service cho một màn hình."
+  },
+  {
+    "url": "https://research.google/pubs/the-tail-at-scale/",
+    "title": "The Tail at Scale",
+    "track": "microservices",
+    "lang": "en",
+    "note": "Vì sao càng gọi nhiều nơi thì càng dễ gặp lượt chậm."
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer",
+    "title": "Anti-corruption Layer",
+    "track": "microservices",
+    "lang": "en",
+    "note": "Lớp phiên dịch giữa hệ thống mới và cũ."
+  },
+  {
+    "url": "https://google.aip.dev/180",
+    "title": "Google AIP-180: Backwards compatibility",
+    "track": "microservices",
+    "lang": "en",
+    "note": "Danh sách thay đổi nào an toàn, thay đổi nào làm hỏng bên gọi."
+  },
+  {
+    "url": "https://datatracker.ietf.org/doc/html/rfc8594",
+    "title": "RFC 8594: header Sunset",
+    "track": "microservices",
+    "lang": "en",
+    "note": "Cách báo trước ngày tắt một API."
+  },
+  {
+    "url": "https://kubernetes.io/docs/concepts/services-networking/service/",
+    "title": "Kubernetes: Service",
+    "track": "microservices",
+    "lang": "en",
+    "note": "Gọi nhau bằng tên thay vì bằng địa chỉ máy."
+  },
+  {
+    "url": "https://istio.io/latest/docs/overview/what-is-istio/",
+    "title": "What is Istio?",
+    "track": "microservices",
+    "lang": "en",
+    "note": "Một service mesh làm được gì."
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/sidecar",
+    "title": "Sidecar",
+    "track": "microservices",
+    "lang": "en",
+    "note": "Đặt phần phụ trợ chạy cạnh ứng dụng."
+  },
+  {
+    "url": "https://martinfowler.com/articles/micro-frontends.html",
+    "title": "Micro Frontends",
+    "track": "microservices",
+    "lang": "en",
+    "note": "Các cách ghép giao diện của nhiều nhóm, có ví dụ chạy được."
+  },
+  {
+    "url": "https://github.com/donnemartin/system-design-primer",
+    "title": "System Design Primer",
+    "track": "design",
+    "lang": "en",
+    "note": "Tổng hợp rất rộng, có phần ước lượng tải và bài mẫu."
+  },
+  {
+    "url": "https://stripe.com/blog/rate-limiters",
+    "title": "Stripe: Scaling your API with rate limiters",
+    "track": "design",
+    "lang": "en",
+    "note": "Bốn loại giới hạn Stripe đang dùng."
+  },
+  {
+    "url": "https://datatracker.ietf.org/doc/html/rfc9562",
+    "title": "RFC 9562: UUID",
+    "track": "design",
+    "lang": "en",
+    "note": "Chuẩn UUID mới, có UUIDv7 xếp theo thời gian."
+  },
+  {
+    "url": "https://github.com/twitter-archive/snowflake/tree/snowflake-2010",
+    "title": "Twitter Snowflake",
+    "track": "design",
+    "lang": "en",
+    "note": "Bản gốc của cách sinh mã 64 bit."
+  },
+  {
+    "url": "https://datatracker.ietf.org/doc/html/rfc6455",
+    "title": "RFC 6455: WebSocket",
+    "track": "design",
+    "lang": "en",
+    "note": "Chuẩn kết nối hai chiều giữa trình duyệt và máy chủ."
+  },
+  {
+    "url": "https://discord.com/blog/how-discord-stores-trillions-of-messages",
+    "title": "How Discord Stores Trillions of Messages",
+    "track": "design",
+    "lang": "en",
+    "note": "Chuyện đổi database khi tin nhắn quá nhiều."
+  },
+  {
+    "url": "https://support.google.com/mail/answer/81126",
+    "title": "Gmail: Email sender guidelines",
+    "track": "design",
+    "lang": "en",
+    "note": "Làm gì để email không rơi vào mục rác."
+  },
+  {
+    "url": "https://www.postgresql.org/docs/current/pgtrgm.html",
+    "title": "PostgreSQL: pg_trgm",
+    "track": "design",
+    "lang": "en",
+    "note": "Tìm gần đúng ngay trong Postgres."
+  },
+  {
+    "url": "https://datatracker.ietf.org/doc/html/rfc9309",
+    "title": "RFC 9309: robots.txt",
+    "track": "design",
+    "lang": "en",
+    "note": "Luật lịch sự cho mọi con bot."
+  },
+  {
+    "url": "https://dropbox.tech/infrastructure/streaming-file-synchronization",
+    "title": "Dropbox: Streaming file synchronization",
+    "track": "design",
+    "lang": "en",
+    "note": "Đồng bộ file theo từng khối."
+  },
+  {
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html",
+    "title": "S3: Multipart upload",
+    "track": "design",
+    "lang": "en",
+    "note": "Tải file lớn theo từng phần, đứt thì tải tiếp."
   },
   {
     "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside",
     "title": "Cache-Aside",
-    "track": "scale",
-    "lang": "en"
-  },
-  {
-    "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/pipes-and-filters",
-    "title": "Pipes and Filters",
     "track": "scale",
     "lang": "en"
   },
@@ -94,16 +330,60 @@
     "note": "So sánh các cách chọn khóa chia."
   },
   {
-    "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/backends-for-frontends",
-    "title": "Backends for Frontends",
+    "url": "https://12factor.net/",
+    "title": "The Twelve-Factor App",
     "track": "scale",
-    "lang": "en"
+    "lang": "en",
+    "note": "Mười hai nguyên tắc để ứng dụng chạy được nhiều bản."
   },
   {
-    "url": "https://microservices.io/patterns/apigateway.html",
-    "title": "API Gateway",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching",
+    "title": "MDN: HTTP caching",
     "track": "scale",
-    "lang": "en"
+    "lang": "en",
+    "note": "Giải thích từng header cache bằng ví dụ."
+  },
+  {
+    "url": "https://aws.amazon.com/builders-library/avoiding-insurmountable-queue-backlogs/",
+    "title": "Avoiding insurmountable queue backlogs",
+    "track": "scale",
+    "lang": "en",
+    "note": "AWS xử lý hàng đợi bị dồn thế nào."
+  },
+  {
+    "url": "https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/",
+    "title": "Kubernetes: Horizontal Pod Autoscaling",
+    "track": "scale",
+    "lang": "en",
+    "note": "Công thức tính số bản cần chạy."
+  },
+  {
+    "url": "https://keda.sh/",
+    "title": "KEDA",
+    "track": "scale",
+    "lang": "en",
+    "note": "Thêm bớt bản theo độ dài hàng đợi."
+  },
+  {
+    "url": "https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/",
+    "title": "Redis Cluster specification",
+    "track": "scale",
+    "lang": "en",
+    "note": "Cách chia 16.384 ô cho các máy."
+  },
+  {
+    "url": "https://malleable-skull-2a1.notion.site/PostgreSQL-d4e11025d06245609f9d5a37863889f7",
+    "title": "Ghi chép PostgreSQL",
+    "track": "data",
+    "lang": "vi",
+    "note": "Bắt đầu từ con số không: tạo bảng, thêm dữ liệu, câu truy vấn đầu tiên."
+  },
+  {
+    "url": "https://dataintensive.net/",
+    "title": "Designing Data-Intensive Applications",
+    "track": "data",
+    "lang": "en",
+    "note": "Sách của Martin Kleppmann. Khó nhưng đáng, nên đọc từng chương."
   },
   {
     "url": "https://microservices.io/patterns/data/saga.html",
@@ -143,6 +423,83 @@
     "title": "PostgreSQL: Hot Standby",
     "track": "data",
     "lang": "en"
+  },
+  {
+    "url": "https://www.postgresql.org/docs/current/datatype-json.html",
+    "title": "PostgreSQL: JSON Types",
+    "track": "data",
+    "lang": "en",
+    "note": "Khi nào dùng jsonb và đánh index ra sao."
+  },
+  {
+    "url": "https://www.pgbouncer.org/features.html",
+    "title": "PgBouncer: Features",
+    "track": "data",
+    "lang": "en",
+    "note": "Bảng tính năng nào dùng được ở từng chế độ gom kết nối."
+  },
+  {
+    "url": "https://wiki.postgresql.org/wiki/Number_Of_Database_Connections",
+    "title": "Number of database connections",
+    "track": "data",
+    "lang": "en",
+    "note": "Vì sao nhiều kết nối hơn lại chậm hơn."
+  },
+  {
+    "url": "https://kafka.apache.org/intro",
+    "title": "Kafka: Introduction",
+    "track": "data",
+    "lang": "en",
+    "note": "Topic, phân vùng và thứ tự tin."
+  },
+  {
+    "url": "https://martinfowler.com/bliki/CQRS.html",
+    "title": "CQRS",
+    "track": "data",
+    "lang": "en",
+    "note": "Martin Fowler giải thích, và khuyên cẩn thận khi dùng."
+  },
+  {
+    "url": "https://martinfowler.com/eaaDev/EventSourcing.html",
+    "title": "Event Sourcing",
+    "track": "data",
+    "lang": "en",
+    "note": "Bài gốc về lưu từng thay đổi."
+  },
+  {
+    "url": "https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html",
+    "title": "How to do distributed locking",
+    "track": "data",
+    "lang": "en",
+    "note": "Vì sao khóa phân tán cần số nhiệm kỳ."
+  },
+  {
+    "url": "https://patroni.github.io/latest/",
+    "title": "Patroni",
+    "track": "data",
+    "lang": "en",
+    "note": "Tự chuyển máy chính cho PostgreSQL."
+  },
+  {
+    "url": "https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf",
+    "title": "Dynamo",
+    "track": "data",
+    "lang": "en",
+    "note": "Bài báo của Amazon về quorum và vòng băm."
+  },
+  {
+    "url": "https://martin.kleppmann.com/2015/05/11/please-stop-calling-databases-cp-or-ap.html",
+    "title": "Please stop calling databases CP or AP",
+    "track": "data",
+    "lang": "en",
+    "note": "Hiểu CAP cho đúng."
+  },
+  {
+    "url": "https://www.linkedin.com/blog/engineering/distributed-systems/log-what-every-software-engineer-should-know-about-real-time-datas-unifying",
+    "title": "The Log",
+    "track": "data",
+    "lang": "en",
+    "note": "Jay Kreps, một trong những người làm ra Kafka, viết về nhật ký sự kiện."
   },
   {
     "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
@@ -190,6 +547,124 @@
     "lang": "en"
   },
   {
+    "url": "https://sre.google/sre-book/addressing-cascading-failures/",
+    "title": "Google SRE: Addressing Cascading Failures",
+    "track": "reliability",
+    "lang": "en",
+    "note": "Sập dây chuyền bắt đầu từ đâu và chặn thế nào."
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead",
+    "title": "Bulkhead",
+    "track": "reliability",
+    "lang": "en",
+    "note": "Chia tài nguyên để một phần hỏng không kéo phần khác."
+  },
+  {
+    "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html",
+    "title": "Amazon SQS: Dead-letter queues",
+    "track": "reliability",
+    "lang": "en",
+    "note": "Cấu hình hàng tin hỏng và chạy lại."
+  },
+  {
+    "url": "https://www.w3.org/TR/trace-context/",
+    "title": "W3C Trace Context",
+    "track": "reliability",
+    "lang": "en",
+    "note": "Chuẩn của header traceparent."
+  },
+  {
+    "url": "https://principlesofchaos.org/",
+    "title": "Principles of Chaos Engineering",
+    "track": "reliability",
+    "lang": "en",
+    "note": "Một trang ngắn về cách diễn tập sự cố."
+  },
+  {
+    "url": "https://www.postgresql.org/docs/current/continuous-archiving.html",
+    "title": "PostgreSQL: Continuous Archiving and PITR",
+    "track": "reliability",
+    "lang": "en",
+    "note": "Khôi phục về đúng một thời điểm."
+  },
+  {
+    "url": "https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/",
+    "title": "GitLab: sự cố mất database",
+    "track": "reliability",
+    "lang": "en",
+    "note": "Bản kể lại rất thật về các lớp backup không chạy."
+  },
+  {
+    "url": "https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/",
+    "title": "OWASP: Broken Object Level Authorization",
+    "track": "security",
+    "lang": "en",
+    "note": "Đứng đầu danh sách rủi ro API của OWASP, kèm cách chặn."
+  },
+  {
+    "url": "https://datatracker.ietf.org/doc/html/rfc8725",
+    "title": "RFC 8725: dùng JWT an toàn",
+    "track": "security",
+    "lang": "en"
+  },
+  {
+    "url": "https://datatracker.ietf.org/doc/html/rfc9700",
+    "title": "RFC 9700: OAuth 2.0 an toàn",
+    "track": "security",
+    "lang": "en",
+    "note": "Những cách dùng OAuth nên bỏ và nên theo."
+  },
+  {
+    "url": "https://openid.net/specs/openid-connect-core-1_0.html",
+    "title": "OpenID Connect Core",
+    "track": "security",
+    "lang": "en",
+    "note": "Chuẩn đăng nhập xây trên OAuth."
+  },
+  {
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
+    "title": "OWASP: Secrets Management",
+    "track": "security",
+    "lang": "en",
+    "note": "Danh sách việc cần làm khi giữ mật khẩu và khóa."
+  },
+  {
+    "url": "https://github.com/gitleaks/gitleaks",
+    "title": "gitleaks",
+    "track": "security",
+    "lang": "en",
+    "note": "Quét bí mật trong git trước khi đẩy lên."
+  },
+  {
+    "url": "https://csrc.nist.gov/pubs/sp/800/207/final",
+    "title": "NIST: Zero Trust Architecture",
+    "track": "security",
+    "lang": "en",
+    "note": "Tài liệu gốc về không tin mạng nội bộ."
+  },
+  {
+    "url": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
+    "title": "PostgreSQL: Row Security Policies",
+    "track": "security",
+    "lang": "en",
+    "note": "Để database tự lọc dòng theo từng khách."
+  },
+  {
+    "url": "https://claude.dev/blog/rethinking-claude-code-best-practices/",
+    "title": "Rethinking Claude Code best practices",
+    "track": "ops",
+    "lang": "en",
+    "note": "Cách để AI làm việc lâu mà vẫn an toàn: chặn quyền, hộp cát, test, duyệt chéo."
+  },
+  {
+    "url": "https://github.com/LazyProgramerPro/docker-tranning",
+    "title": "Docker Training",
+    "track": "ops",
+    "lang": "vi",
+    "note": "Repo thực hành từ chạy container đầu tiên đến Docker Compose và database."
+  },
+  {
     "url": "https://docs.docker.com/build/building/multi-stage/",
     "title": "Docker: Multi-stage builds",
     "track": "ops",
@@ -208,16 +683,52 @@
     "lang": "en"
   },
   {
-    "url": "https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/",
-    "title": "OWASP: Broken Object Level Authorization",
+    "url": "https://kubernetes.io/docs/concepts/workloads/pods/probes/",
+    "title": "Kubernetes: Probes",
     "track": "ops",
     "lang": "en",
-    "note": "Đứng đầu danh sách rủi ro API của OWASP, kèm cách chặn."
+    "note": "Khác nhau giữa còn sống và sẵn sàng."
   },
   {
-    "url": "https://datatracker.ietf.org/doc/html/rfc8725",
-    "title": "RFC 8725: dùng JWT an toàn",
+    "url": "https://sre.google/workbook/canarying-releases/",
+    "title": "Google SRE: Canarying Releases",
     "track": "ops",
-    "lang": "en"
+    "lang": "en",
+    "note": "Chọn bao nhiêu phần trăm và nhìn số nào."
+  },
+  {
+    "url": "https://martinfowler.com/articles/feature-toggles.html",
+    "title": "Feature Toggles",
+    "track": "ops",
+    "lang": "en",
+    "note": "Phân loại cờ tính năng và cách dọn."
+  },
+  {
+    "url": "https://docs.pact.io/",
+    "title": "Pact",
+    "track": "ops",
+    "lang": "en",
+    "note": "Công cụ kiểm thử hợp đồng giữa hai service."
+  },
+  {
+    "url": "https://martinfowler.com/articles/practical-test-pyramid.html",
+    "title": "The Practical Test Pyramid",
+    "track": "ops",
+    "lang": "en",
+    "note": "Chia công cho từng loại test, có code mẫu."
+  },
+  {
+    "url": "https://opentofu.org/docs/intro/",
+    "title": "OpenTofu",
+    "track": "ops",
+    "lang": "en",
+    "note": "Bản mã nguồn mở tách ra từ Terraform."
+  },
+  {
+    "url": "https://tag-app-delivery.cncf.io/whitepapers/platforms/",
+    "title": "CNCF Platforms White Paper",
+    "track": "ops",
+    "lang": "en",
+    "note": "Nền tảng nội bộ gồm những gì, đo ra sao."
   }
 ]

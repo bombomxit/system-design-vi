@@ -1,7 +1,7 @@
 ---
 title: Cắt service ở đâu cho khỏi dính nhau
-track: foundation
-order: 3
+track: microservices
+order: 1
 pattern: Bounded context
 level: Trung cấp
 scenario: Bán hàng, kho và chăm sóc khách đều dùng chung bảng khách hàng, sửa một cột là cả ba nhóm phải họp.

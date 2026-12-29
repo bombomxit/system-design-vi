@@ -1,7 +1,7 @@
 ---
 title: Đổi số trên URL là xem được đơn của người khác
-track: ops
-order: 3
+track: security
+order: 1
 pattern: Kiểm tra quyền trên dữ liệu
 level: Trung cấp
 scenario: API kiểm tra token rất kỹ, nhưng đổi /don-hang/1001 thành /don-hang/1002 thì thấy đơn của khách khác.
@@ -55,5 +55,5 @@ Test đáng viết nhất: đăng nhập bằng khách A, gọi dữ liệu củ
 
 ## Đọc thêm
 
-- [Broken Object Level Authorization](https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/), OWASP
+- [Broken Object Level Authorization](https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/), OWASP
 - [RFC 8725: dùng JWT an toàn](https://datatracker.ietf.org/doc/html/rfc8725)

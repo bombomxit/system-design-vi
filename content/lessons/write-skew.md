@@ -1,7 +1,7 @@
 ---
 title: Hai người cùng đặt được một phòng họp
 track: data
-order: 4
+order: 5
 pattern: Ràng buộc trong database
 level: Nâng cao
 scenario: Code đã kiểm tra phòng trống trước khi lưu, vậy mà sáng thứ Hai vẫn có hai nhóm đứng trước cửa.

@@ -1,7 +1,7 @@
 ---
 title: Tải video 800 MB mà không treo trình duyệt
-track: scale
-order: 1
+track: design
+order: 11
 pattern: Pipes and filters
 level: Trung cấp
 scenario: Giảng viên tải video 800 MB, thanh tiến trình đứng ở 99% rồi báo lỗi.

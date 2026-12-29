@@ -72,5 +72,6 @@ test('nội dung trong repo hợp lệ, sơ đồ trang chủ dẫn tới bài c
   const content = loadContent({ drafts: false })
   const ids = content.lessons.map(item => item.id)
   for (const track of content.tracks) expect(content.lessons.some(item => item.track === track.id)).toBe(true)
+  for (const book of content.books) expect(book.topics.some(topic => topic.lessons.length)).toBe(true)
   for (const failure of Object.values(failures)) expect(ids).toContain(failure.lesson)
 })

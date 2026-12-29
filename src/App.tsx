@@ -1,14 +1,15 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import content from 'virtual:content'
 import { SystemMap } from './SystemMap'
 import type { Lesson, Question, Track } from './types'
 
-const { tracks, lessons, glossary, resources } = content
+const { tracks, lessons, glossary, resources, books } = content
 const repo = 'https://github.com/bombomxit/system-design-vi'
 
 const pages = [
   ['', 'Trang chủ'],
   ['bai', 'Bài học'],
+  ['theo-sach', 'Theo sách'],
   ['chon-pattern', 'Đang gặp gì?'],
   ['thuat-ngu', 'Thuật ngữ'],
   ['kiem-tra', 'Tự kiểm tra'],
@@ -17,7 +18,8 @@ const pages = [
 
 const trackOf = (id: string) => tracks.find(track => track.id === id)!
 const trackStyle = (track: Track) => ({ '--line-light': track.light, '--line-dark': track.dark }) as React.CSSProperties
-const lessonTitle = (id: string) => lessons.find(lesson => lesson.id === id)?.title ?? ''
+const lessonOf = (id: string) => lessons.find(lesson => lesson.id === id)!
+const lessonTitle = (id: string) => lessonOf(id)?.title ?? ''
 
 /** Gõ "thanh toan" vẫn tìm ra "Thanh toán". */
 const plain = (text: string) => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd')
@@ -100,6 +102,7 @@ export default function App() {
       {lesson ? <LessonPage key={lesson.id} lesson={lesson} progress={progress} />
         : route.page === '' ? <Home progress={progress} />
         : route.page === 'bai' && !route.id ? <LessonList progress={progress} />
+        : route.page === 'theo-sach' ? <Books progress={progress} />
         : route.page === 'chon-pattern' ? <Symptoms />
         : route.page === 'thuat-ngu' ? <Glossary />
         : route.page === 'kiem-tra' ? <QuizPage />
@@ -118,7 +121,7 @@ function Home({ progress }: { progress: Progress }) {
   return <div className="page home">
     <header className="hero">
       <h1>Tắt thử một khối, xem hệ thống hỏng ở đâu</h1>
-      <p className="lead">{lessons.length} bài system design tiếng Việt. Mỗi bài bắt đầu từ một sự cố, rồi mới nói tới pattern.</p>
+      <p className="lead">{lessons.length} bài về system design, kiến trúc phần mềm và microservices. Mỗi bài bắt đầu từ một sự cố, rồi mới nói tới pattern.</p>
     </header>
     <SystemMap lessonTitle={lessonTitle} />
     <section className="routes" aria-labelledby="tuyen-hoc">
@@ -181,8 +184,14 @@ function LessonPage({ lesson, progress }: { lesson: Lesson; progress: Progress }
   const siblings = lessons.filter(item => item.track === lesson.track)
   const next = lessons[lessons.indexOf(lesson) + 1]
   const done = progress.done.has(lesson.id)
+  const line = useRef<HTMLElement>(null)
+  // Tuyến dài thì cuộn sẵn tới bài đang đọc.
+  useEffect(() => {
+    const current = line.current?.querySelector<HTMLElement>('[aria-current]')?.closest('li')
+    if (line.current && current) line.current.scrollTop = current.offsetTop - line.current.clientHeight / 2
+  }, [])
   return <div className="reader" style={trackStyle(track)}>
-    <nav className="reader-line" aria-label={`Các bài trong tuyến ${track.title}`}>
+    <nav ref={line} className="reader-line" aria-label={`Các bài trong tuyến ${track.title}`}>
       <h2>{track.title}</h2>
       <ol>{siblings.map(item => <li key={item.id} className={progress.done.has(item.id) ? 'done' : ''}><a href={`#/bai/${item.id}`} aria-current={item.id === lesson.id ? 'page' : undefined}>{item.title}</a></li>)}</ol>
     </nav>
@@ -219,6 +228,34 @@ function Quiz({ item }: { item: Question }) {
   </fieldset>
 }
 
+function Books({ progress }: { progress: Progress }) {
+  const [picked, setPicked] = useState(0)
+  const book = books[picked]
+  const ids = [...new Set(book.topics.flatMap(topic => topic.lessons))]
+  return <div className="page">
+    <h1>Học theo sách</h1>
+    <p className="lead">Đang đọc cuốn nào thì chọn cuốn đó. Mỗi chủ đề trong sách có bài ngắn đi kèm để ôn lại.</p>
+    <div className="tools"><div className="filter" role="group" aria-label="Chọn sách">
+      {books.map((item, index) => <button key={item.url} type="button" aria-pressed={index === picked} onClick={() => setPicked(index)}>{item.title}</button>)}
+    </div></div>
+    <section className="book" aria-labelledby="ten-sach">
+      <header>
+        <h2 id="ten-sach">{book.title}</h2>
+        <p>{book.author}</p>
+        <p>{book.note}</p>
+        <small>{ids.filter(id => progress.done.has(id)).length}/{ids.length} bài đã học</small>
+        <a href={book.url} target="_blank" rel="noopener noreferrer">Trang gốc của tác giả</a>
+      </header>
+      <ol>{book.topics.map(topic => <li key={topic.title}>
+        <h3>{topic.title}</h3>
+        {topic.lessons.length ? <ul>{topic.lessons.map(id => <li key={id} style={trackStyle(trackOf(lessonOf(id).track))} className={progress.done.has(id) ? 'done' : ''}>
+          <a href={`#/bai/${id}`}>{lessonTitle(id)}{progress.done.has(id) && <span className="sr">, đã học</span>}</a>
+        </li>)}</ul> : <p>Chưa có bài. Phần này nên đọc trong sách.</p>}
+      </li>)}</ol>
+    </section>
+  </div>
+}
+
 function Symptoms() {
   const [query, setQuery] = useState('')
   const visible = lessons.filter(item => matches(query, item.symptom, item.pattern, item.decision))
@@ -243,17 +280,22 @@ function Glossary() {
   </div>
 }
 
+const quizStep = 12
+
 function QuizPage() {
   const [track, setTrack] = useState('')
-  const visible = lessons.filter(item => item.quiz.length && (!track || item.track === track))
+  const [limit, setLimit] = useState(quizStep)
+  const all = lessons.filter(item => item.quiz.length && (!track || item.track === track))
+  const visible = all.slice(0, limit)
   return <div className="page">
     <h1>Tự kiểm tra</h1>
     <p className="lead">Chọn cách làm an toàn nhất. Bấm là thấy giải thích ngay.</p>
-    <div className="tools"><TrackFilter value={track} onChange={setTrack} /></div>
+    <div className="tools"><TrackFilter value={track} onChange={value => { setTrack(value); setLimit(quizStep) }} /></div>
     <div className="quizzes">{visible.map(item => <section key={item.id} style={trackStyle(trackOf(item.track))}>
       {item.quiz.map(question => <Quiz key={question.question} item={question} />)}
       <a href={`#/bai/${item.id}`}>Xem bài: {item.title}</a>
     </section>)}</div>
+    {all.length > limit && <button type="button" className="button quiet more" onClick={() => setLimit(limit + quizStep)}>Thêm câu hỏi, còn {all.length - limit}</button>}
   </div>
 }
 

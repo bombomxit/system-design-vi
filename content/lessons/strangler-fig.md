@@ -1,7 +1,7 @@
 ---
 title: Thay hệ thống cũ mà không phải tắt máy
-track: foundation
-order: 4
+track: microservices
+order: 2
 pattern: Strangler fig
 level: Trung cấp
 scenario: Phần mềm mười năm tuổi vẫn nuôi cả công ty, sếp muốn viết lại từ đầu trong sáu tháng.

@@ -1,7 +1,7 @@
 ---
 title: Đã trả tiền vé, khách sạn báo hết phòng
 track: data
-order: 1
+order: 7
 pattern: Saga
 level: Nâng cao
 scenario: Một chuyến đi gồm vé máy bay, khách sạn và thanh toán, mỗi thứ do một service giữ.

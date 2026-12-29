@@ -1,7 +1,7 @@
 ---
 title: Chia mười máy mà một máy vẫn cháy
 track: scale
-order: 3
+order: 6
 pattern: Sharding
 level: Nâng cao
 scenario: Dữ liệu chia đều cho mười máy, nhưng một shop bán chạy làm riêng một máy chạm 100% CPU.

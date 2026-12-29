@@ -1,7 +1,7 @@
 ---
 title: Rút gọn link: tính trước, vẽ sau
-track: foundation
-order: 1
+track: design
+order: 2
 pattern: Ước lượng tải
 level: Cơ bản
 scenario: Trường đại học cần rút gọn hàng triệu link tuyển sinh, in lên tờ rơi và gửi qua tin nhắn.

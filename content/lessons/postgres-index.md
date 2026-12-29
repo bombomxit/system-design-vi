@@ -1,7 +1,7 @@
 ---
 title: Đã có index mà truy vấn vẫn mất 4 giây
 track: data
-order: 5
+order: 2
 pattern: Index nhiều cột
 level: Trung cấp
 scenario: Bảng đơn hàng 20 triệu dòng, cột nào cũng có index riêng mà trang danh sách vẫn chậm.
