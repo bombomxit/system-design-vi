@@ -2,7 +2,7 @@
 title: Đơn kẹt ở đâu, không ai trả lời được
 track: microservices
 order: 7
-pattern: Điều phối hay tự phối hợp
+pattern: Orchestration và choreography
 level: Nâng cao
 scenario: Sáu service nghe sự kiện của nhau. Khách hỏi đơn đang ở đâu, phải mở sáu nơi mới ghép được câu trả lời.
 symptom: Quy trình rải ra nhiều service, không thấy toàn cảnh

@@ -2,7 +2,7 @@
 title: App điện thoại gọi 12 API để mở một màn hình
 track: microservices
 order: 8
-pattern: Gateway và BFF
+pattern: API gateway và BFF
 level: Trung cấp
 scenario: Trang chủ của app cần dữ liệu từ 12 service, mạng 4G chập chờn nên mở mất 6 giây.
 symptom: Một màn hình gọi quá nhiều API

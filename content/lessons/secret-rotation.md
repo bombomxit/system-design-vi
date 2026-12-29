@@ -2,7 +2,7 @@
 title: Mật khẩu database nằm trong git từ hai năm trước
 track: security
 order: 3
-pattern: Quản lý bí mật
+pattern: Quản lý secret
 level: Trung cấp
 scenario: Một repo vừa chuyển sang công khai. Trong lịch sử có file .env. Mật khẩu đó vẫn đang dùng.
 symptom: Không dám đổi mật khẩu vì không biết nơi nào đang dùng

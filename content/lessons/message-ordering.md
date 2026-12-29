@@ -2,7 +2,7 @@
 title: Tin "đã hủy" tới trước tin "đã tạo"
 track: data
 order: 8
-pattern: Thứ tự tin nhắn
+pattern: Thứ tự message
 level: Nâng cao
 scenario: Kho nhận tin hủy một đơn chưa từng thấy nên bỏ qua. Hai giây sau tin tạo đơn tới, và kho đóng gói.
 symptom: Tin xử lý sai thứ tự khi chạy nhiều worker

@@ -2,7 +2,7 @@
 title: Đặt một đơn, chờ năm service trả lời
 track: microservices
 order: 4
-pattern: Đồng bộ hay bất đồng bộ
+pattern: Sync hay async
 level: Trung cấp
 scenario: Nút "Đặt hàng" gọi lần lượt kho, giá, thanh toán, email và tích điểm. Email chậm thì khách ngồi nhìn vòng xoay.
 symptom: Một service phụ chậm làm cả thao tác chính chậm theo

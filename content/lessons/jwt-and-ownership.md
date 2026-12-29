@@ -2,7 +2,7 @@
 title: Đổi số trên URL là xem được đơn của người khác
 track: security
 order: 1
-pattern: Kiểm tra quyền trên dữ liệu
+pattern: JWT và quyền trên dữ liệu
 level: Trung cấp
 scenario: API kiểm tra token rất kỹ, nhưng đổi /don-hang/1001 thành /don-hang/1002 thì thấy đơn của khách khác.
 symptom: Đăng nhập đúng nhưng xem được dữ liệu người khác

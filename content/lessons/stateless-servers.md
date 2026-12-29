@@ -2,7 +2,7 @@
 title: Thêm máy chủ thứ hai, khách bị đăng xuất liên tục
 track: scale
 order: 1
-pattern: Máy chủ không giữ trạng thái
+pattern: Stateless server
 level: Cơ bản
 scenario: Một máy thì chạy tốt. Thêm máy thứ hai, khách bấm trang này thì còn đăng nhập, bấm trang kia thì mất.
 symptom: Chạy hai máy trở lên là lỗi lúc có lúc không

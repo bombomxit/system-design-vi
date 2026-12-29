@@ -2,7 +2,7 @@
 title: Database báo "too many clients"
 track: data
 order: 3
-pattern: Bộ gom kết nối
+pattern: Connection pool
 level: Trung cấp
 scenario: CPU database mới 20% mà ứng dụng báo lỗi không kết nối được. Khởi động lại thì chạy, một giờ sau lại lỗi.
 symptom: Hết kết nối trong khi database vẫn rảnh

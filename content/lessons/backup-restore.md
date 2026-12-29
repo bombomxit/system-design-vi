@@ -2,7 +2,7 @@
 title: Có backup mỗi đêm, không khôi phục được
 track: reliability
 order: 9
-pattern: Sao lưu và khôi phục
+pattern: Backup và khôi phục
 level: Trung cấp
 scenario: Ai đó chạy DELETE quên WHERE. Mở bản backup ra thì file 0 byte, đã như vậy bốn tháng nay.
 symptom: Chưa ai từng thử khôi phục từ backup

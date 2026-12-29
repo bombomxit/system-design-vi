@@ -2,7 +2,7 @@
 title: Đối tác vận chuyển chậm, trang đăng nhập cũng chết
 track: reliability
 order: 4
-pattern: Vách ngăn
+pattern: Bulkhead (vách ngăn)
 level: Trung cấp
 scenario: API báo giá vận chuyển treo 30 giây mỗi lượt. Hai mươi giây sau, không ai đăng nhập được nữa.
 symptom: Một phần phụ hỏng kéo cả ứng dụng

@@ -2,7 +2,7 @@
 title: Khách kêu chậm, biểu đồ vẫn xanh
 track: reliability
 order: 6
-pattern: Bốn tín hiệu vàng
+pattern: Observability
 level: Trung cấp
 scenario: Bảng theo dõi báo CPU 30% và mọi thứ ổn, trong khi khách gọi tổng đài vì không thanh toán được.
 symptom: Khách báo lỗi trước cả hệ thống cảnh báo

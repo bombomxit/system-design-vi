@@ -2,7 +2,7 @@
 title: Máy chủ này ai cài, cài những gì?
 track: ops
 order: 7
-pattern: Hạ tầng bằng code
+pattern: Infrastructure as code
 level: Trung cấp
 scenario: Máy chủ chính chết. Người dựng nó đã nghỉ việc. Tài liệu ghi "cài như máy cũ".
 symptom: Không ai dám đụng vào máy chủ vì không dựng lại được

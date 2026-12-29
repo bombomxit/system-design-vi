@@ -2,7 +2,7 @@
 title: Tạo một service mới mất ba tuần
 track: ops
 order: 8
-pattern: Nền tảng nội bộ
+pattern: Platform và golden path
 level: Nâng cao
 scenario: Muốn có service mới thì xin repo, xin CI, xin domain, xin database, xin dashboard. Năm phiếu cho năm người.
 symptom: Mỗi nhóm một kiểu CI, một kiểu log, một kiểu deploy

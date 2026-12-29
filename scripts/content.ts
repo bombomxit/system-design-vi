@@ -169,7 +169,7 @@ export function loadContent({ drafts }: { drafts: boolean }): Content {
   for (const file of readdirSync(lessonsDir).filter(name => name.endsWith('.md'))) {
     try {
       const lesson = parseLesson(file.slice(0, -3), readFileSync(join(lessonsDir, file), 'utf8'))
-      if (!trackIds.includes(lesson.track)) throw new Error(`Không có tuyến "${lesson.track}". Đang có: ${trackIds.join(', ')}`)
+      if (!trackIds.includes(lesson.track)) throw new Error(`Không có môn "${lesson.track}". Đang có: ${trackIds.join(', ')}`)
       if (drafts || !lesson.draft) lessons.push(lesson)
     } catch (error) {
       errors.push(`content/lessons/${file}: ${(error as Error).message}`)
@@ -190,14 +190,15 @@ export function loadContent({ drafts }: { drafts: boolean }): Content {
       continue
     }
     if (!title) errors.push(`content/resources.json: thiếu tiêu đề cho ${url}`)
-    if (track && !trackIds.includes(track)) errors.push(`content/resources.json: không có tuyến "${track}" (${url})`)
+    if (track && !trackIds.includes(track)) errors.push(`content/resources.json: không có môn "${track}" (${url})`)
     const key = linkKey(url)
     if (seen.has(key)) errors.push(`content/resources.json: trùng link ${url} với ${seen.get(key)}`)
     seen.set(key, url)
   }
 
   const books = readJson<Book[]>('books.json')
-  for (const book of books) {
+  for (const [index, book] of books.entries()) {
+    if (!/^[a-z0-9-]+$/.test(book.id ?? '') || books.findIndex(item => item.id === book.id) !== index) errors.push(`content/books.json: "id" của "${book.title}" thiếu, sai hoặc trùng`)
     for (const id of book.topics.flatMap(topic => topic.lessons)) {
       if (!lessonIds.has(id)) errors.push(`content/books.json: "${book.title}" dẫn tới bài "${id}" không có`)
     }

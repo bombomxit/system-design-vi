@@ -2,7 +2,7 @@
 title: Có máy dự phòng, tới lúc cần thì không chạy
 track: reliability
 order: 8
-pattern: Diễn tập sự cố
+pattern: Chaos engineering
 level: Nâng cao
 scenario: Redis dự phòng cài từ năm ngoái. Hôm Redis chính chết, mới biết ứng dụng không hề nối tới bản dự phòng.
 symptom: Có phương án dự phòng nhưng chưa ai thử

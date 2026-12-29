@@ -2,7 +2,7 @@
 title: Một trang sản phẩm gọi bảy service
 track: microservices
 order: 9
-pattern: Gộp API
+pattern: API composition
 level: Trung cấp
 scenario: Trang chi tiết cần tên, giá, tồn kho, đánh giá, gợi ý, vận chuyển và khuyến mãi. Đánh giá chậm thì cả trang chậm.
 symptom: Một trang cần dữ liệu từ nhiều service

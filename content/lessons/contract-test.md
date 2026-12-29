@@ -2,7 +2,7 @@
 title: Test xanh hết, ghép lại thì vỡ
 track: ops
 order: 6
-pattern: Kiểm thử hợp đồng
+pattern: Contract test
 level: Trung cấp
 scenario: Service đơn hàng giả lập service kho trả về `quantity`. Kho đã đổi thành `available` từ tuần trước. Hai bên cùng xanh.
 symptom: Từng service test xanh, chạy chung thì lỗi

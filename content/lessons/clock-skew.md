@@ -2,7 +2,7 @@
 title: Bản sửa mới hơn lại bị bản cũ đè
 track: data
 order: 13
-pattern: Đồng hồ lệch
+pattern: Clock skew (đồng hồ lệch)
 level: Nâng cao
 scenario: An sửa trên máy 1 lúc 10:00:05. Bình sửa sau đó, nhưng máy 2 chạy chậm ba giây nên ghi 10:00:03. Hệ thống giữ bản của An.
 symptom: So thời gian giữa hai máy ra kết quả ngược

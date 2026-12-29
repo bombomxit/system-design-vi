@@ -2,7 +2,7 @@
 title: Đổi tên một cột, đội khác gọi điện
 track: microservices
 order: 5
-pattern: Mỗi service một database
+pattern: Database per service
 level: Trung cấp
 scenario: Bạn đổi tên một cột trong bảng của mình. Mười phút sau, báo cáo của đội khác chết. Bạn không biết họ đang đọc bảng đó.
 symptom: Không dám đổi bảng vì không biết ai đang đọc

@@ -2,7 +2,7 @@
 title: Vừa đổi tên xong, tải lại thấy tên cũ
 track: data
 order: 4
-pattern: Đọc lại thứ mình vừa ghi
+pattern: Replication lag
 level: Trung cấp
 scenario: Người dùng sửa hồ sơ, bấm lưu, trang tải lại hiện tên cũ nên họ bấm lưu thêm ba lần.
 symptom: Lưu xong tải lại vẫn thấy dữ liệu cũ

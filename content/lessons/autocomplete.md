@@ -2,7 +2,7 @@
 title: Gõ một chữ, database chạy một truy vấn
 track: design
 order: 8
-pattern: Gợi ý tìm kiếm
+pattern: Gợi ý tìm kiếm (autocomplete)
 level: Trung cấp
 scenario: Ô tìm kiếm gọi máy chủ sau mỗi phím. Khách gõ "điện thoại" là mười truy vấn LIKE '%...%'.
 symptom: Ô gợi ý chậm hơn tốc độ gõ

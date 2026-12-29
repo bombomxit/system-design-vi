@@ -2,7 +2,7 @@
 title: Muốn tắt một tính năng, phải deploy lại cả hệ thống
 track: ops
 order: 4
-pattern: Cờ tính năng
+pattern: Feature flag
 level: Trung cấp
 scenario: Tính năng gợi ý mới làm chậm trang chủ. Lùi bản thì mất luôn bốn bản sửa lỗi đi cùng nó.
 symptom: Đưa code lên và mở tính năng dính vào nhau
