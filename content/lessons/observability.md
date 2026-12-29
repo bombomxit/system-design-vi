@@ -1,7 +1,7 @@
 ---
 title: Khách kêu chậm, biểu đồ vẫn xanh
 track: reliability
-order: 3
+order: 6
 pattern: Bốn tín hiệu vàng
 level: Trung cấp
 scenario: Bảng theo dõi báo CPU 30% và mọi thứ ổn, trong khi khách gọi tổng đài vì không thanh toán được.

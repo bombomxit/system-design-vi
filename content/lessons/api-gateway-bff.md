@@ -1,7 +1,7 @@
 ---
 title: App điện thoại gọi 12 API để mở một màn hình
-track: scale
-order: 4
+track: microservices
+order: 8
 pattern: Gateway và BFF
 level: Trung cấp
 scenario: Trang chủ của app cần dữ liệu từ 12 service, mạng 4G chập chờn nên mở mất 6 giây.

@@ -1,7 +1,7 @@
 ---
 title: Đối tác chậm 20 giây, cả trang của mình sập
 track: reliability
-order: 2
+order: 3
 pattern: Circuit breaker
 level: Trung cấp
 scenario: API báo giá của đối tác chậm dần vào giờ cao điểm, rồi cả trang đăng nhập cũng không vào được.

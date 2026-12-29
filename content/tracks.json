@@ -1,7 +1,10 @@
 [
-  { "id": "foundation", "title": "Tư duy nền tảng", "description": "Hỏi đúng câu trước khi chọn công nghệ.", "light": "#925800", "dark": "#f5bd4f" },
+  { "id": "architecture", "title": "Kiến trúc phần mềm", "description": "Hỏi đúng câu trước khi chọn công nghệ.", "light": "#925800", "dark": "#f5bd4f" },
+  { "id": "microservices", "title": "Microservices", "description": "Chia sao cho mỗi phần sống riêng được.", "light": "#0b7285", "dark": "#5fd0dc" },
+  { "id": "design", "title": "Bài toán hay gặp", "description": "Chat, bảng tin, thông báo: những đề phỏng vấn hay hỏi.", "light": "#4f5b7c", "dark": "#b6c4e6" },
   { "id": "scale", "title": "Chịu tải", "description": "Khi người dùng tăng mà hệ thống đứng yên.", "light": "#1f62d6", "dark": "#74a9ff" },
   { "id": "data", "title": "Dữ liệu", "description": "Giữ số liệu đúng khi nhiều người cùng ghi.", "light": "#8440c9", "dark": "#c29bff" },
   { "id": "reliability", "title": "Chống sập", "description": "Một chỗ hỏng không kéo cả hệ thống theo.", "light": "#c92f45", "dark": "#ff8591" },
+  { "id": "security", "title": "Bảo mật", "description": "Ai được vào, được xem gì, giữ khóa ở đâu.", "light": "#b0287c", "dark": "#ff93cf" },
   { "id": "ops", "title": "Vận hành", "description": "Đưa lên production và ngủ ngon.", "light": "#0e7c57", "dark": "#4fd1a1" }
 ]

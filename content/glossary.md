@@ -1,31 +1,68 @@
 # Thuật ngữ
 
-Thêm một dòng theo mẫu `- **Từ**: nghĩa`. Trang web tự xếp theo bảng chữ cái.
-
-- **ADR**: Trang ghi một quyết định kiến trúc: bối cảnh, lựa chọn và hệ quả.
+Thêm một dòng theo mẫu `- **ADR**: Trang ghi một quyết định kiến trúc: bối cảnh, lựa chọn và hệ quả.
+- **Anti-corruption layer**: Lớp phiên dịch ở ranh giới, giữ tên và luật của hệ thống ngoài không tràn vào trong.
+- **API gateway**: Cửa vào chung của nhiều service, lo việc xác thực, giới hạn và chuyển hướng.
+- **Autoscaling**: Tự thêm hoặc bớt số bản đang chạy theo tải.
+- **B-tree**: Cách xếp dữ liệu có thứ tự, sửa tại chỗ. Tìm một dòng rất nhanh.
 - **Backoff**: Mỗi lần thử lại thì chờ lâu hơn lần trước, để bên kia kịp hồi.
 - **Backpressure**: Bên nhận báo "chậm lại" khi xử lý không kịp, thay vì để hàng đợi đầy mãi.
 - **BFF**: Backend riêng cho một loại giao diện, gom sẵn dữ liệu cho đúng màn hình cần.
+- **Bloom filter**: Bộ nhớ nhỏ trả lời "chắc chắn chưa thấy" hoặc "có lẽ đã thấy".
+- **Blue-green**: Dựng đủ bộ mới bên cạnh bộ cũ rồi chuyển đường một lần.
 - **Bounded context**: Vùng nghiệp vụ mà trong đó mỗi từ chỉ có một nghĩa.
 - **Bulkhead**: Vách ngăn tài nguyên, một phần cạn kết nối thì phần khác vẫn chạy.
 - **Cache stampede**: Một khóa cache hết hạn, hàng nghìn request cùng lao xuống database.
+- **Canary**: Cho một phần nhỏ khách dùng bản mới trước, ổn thì mới mở rộng.
+- **CAP**: Khi mạng giữa các bản sao đứt, phải chọn từ chối phục vụ hoặc chấp nhận trả số cũ.
 - **CDC**: Đọc nhật ký thay đổi của database để biết dòng nào vừa đổi.
+- **CDN**: Mạng máy chủ đặt gần người dùng, giữ sẵn file để trả nhanh.
+- **Choreography**: Các service tự nghe sự kiện của nhau, không ai chỉ huy.
 - **Circuit breaker**: Cầu dao tự ngừng gọi một dịch vụ đang hỏng, lát sau cho thử lại.
 - **Compensation**: Hành động bù cho một bước đã xong, như hoàn tiền. Bước cũ vẫn còn trong lịch sử.
+- **Connection pool**: Nhóm kết nối database mở sẵn, dùng xong trả lại cho người khác dùng.
+- **Consistent hashing**: Cách chia khóa sao cho thêm một máy chỉ phải chuyển một phần nhỏ.
+- **Contract test**: Bên gọi viết ra mình cần gì, bên được gọi chạy bản đó trong CI.
+- **Luật Conway**: Quy luật nói hệ thống thường có hình dạng giống cách các nhóm nói chuyện với nhau.
 - **CQRS**: Tách phần ghi và phần đọc thành hai mô hình khác nhau.
 - **Dead letter queue**: Nơi để riêng những việc thử mãi không được, chờ người xem.
+- **Event sourcing**: Lưu từng thay đổi thành một dòng không sửa, trạng thái là kết quả cộng lại.
 - **Eventual consistency**: Các bản dữ liệu có lúc lệch nhau, rồi sẽ khớp nếu không ai ghi thêm.
 - **Failover**: Chuyển sang máy dự phòng khi máy chính chết.
+- **Fan-out**: Một việc tỏa ra thành nhiều việc, như một bài đăng chép tới nhiều bảng tin.
+- **Feature flag**: Công tắc bật tắt tính năng mà không cần deploy.
+- **Fencing token**: Con số tăng dần đi kèm khóa, để nơi nhận từ chối lệnh của người giữ khóa cũ.
+- **Fitness function**: Phép kiểm tra tự động cho biết kiến trúc còn đúng ý ban đầu không.
+- **IaC**: Mô tả máy chủ, mạng, database bằng file trong git rồi để máy dựng.
 - **Idempotency**: Làm một lần hay mười lần đều ra cùng kết quả.
 - **Jitter**: Chút ngẫu nhiên cộng vào thời gian chờ, để nhiều máy không cùng thử lại một nhịp.
 - **Kế hoạch chạy**: Cách database định tìm dữ liệu cho một câu truy vấn, xem bằng EXPLAIN.
+- **Liveness**: Câu hỏi "còn sống không". Trả lời sai thì bị khởi động lại.
+- **LSM**: Ghi vào bộ nhớ trước, đổ xuống đĩa sau. Ghi rất nhanh, đọc có thể xem vài file.
 - **LSN**: Vị trí trong nhật ký ghi của PostgreSQL, dùng để biết bản sao đã chép tới đâu.
+- **Modular monolith**: Một ứng dụng deploy chung nhưng bên trong chia ranh giới rõ.
+- **mTLS**: Hai bên cùng trình chứng chỉ, không chỉ máy chủ.
+- **Multi-tenant**: Nhiều khách dùng chung một hệ thống mà không thấy dữ liệu của nhau.
+- **Orchestration**: Một nơi gọi từng bước của quy trình và nhớ đang ở đâu.
 - **Outbox**: Bảng chứa sự kiện chờ gửi, ghi chung transaction với dữ liệu chính.
 - **p95**: 95% số lượt nhanh hơn con số này. Cho thấy những khách chậm mà trung bình giấu đi.
+- **PITR**: Khôi phục database về đúng một thời điểm đã chọn.
+- **PKCE**: Chuỗi bí mật dùng một lần, giúp mã đăng nhập bị lộ cũng khó dùng.
+- **Quorum**: Số bản sao tối thiểu phải đồng ý thì một lần đọc hoặc ghi mới tính.
+- **Rate limiting**: Giới hạn số lần gọi trong một khoảng thời gian.
+- **Readiness**: Câu hỏi "nhận khách được chưa". Trả lời sai thì tạm không có khách gửi tới.
 - **Replication lag**: Độ trễ từ lúc máy chính ghi đến lúc bản sao có dữ liệu.
 - **Saga**: Chuỗi bước qua nhiều service, mỗi bước có cách bù khi bước sau hỏng.
+- **Service discovery**: Gọi bằng tên, hạ tầng tự tìm ra máy đang sống.
+- **Service mesh**: Lớp proxy chạy cạnh các service, lo mã hóa, hạn chờ và đo đạc.
 - **Sharding**: Chia một bảng ra nhiều máy theo một khóa.
+- **Sidecar**: Tiến trình phụ chạy cạnh ứng dụng, làm việc hạ tầng thay cho nó.
 - **SLO**: Mục tiêu chất lượng đo được, như 99,9% lượt thanh toán thành công.
+- **Split brain**: Hai máy cùng tưởng mình là máy chính và cùng nhận ghi.
 - **Strangler fig**: Thay hệ thống cũ từng phần sau một lớp chuyển hướng.
 - **Tail latency**: Độ trễ của nhóm request chậm nhất, thường xem ở p99.
+- **Token bucket**: Xô token đầy dần theo thời gian, mỗi lần gọi lấy một cái, hết thì chờ.
+- **Trace**: Đường đi của một yêu cầu qua các service, kèm thời gian từng chặng.
+- **UUIDv7**: Mã 128 bit có thời gian ở đầu nên gần như xếp theo lúc tạo.
 - **Write skew**: Hai transaction cùng kiểm tra đúng, cùng ghi, và gộp lại thì sai luật.
+- **Zero trust**: Nằm trong mạng nội bộ không có nghĩa là đáng tin, lời gọi nào cũng phải chứng minh.

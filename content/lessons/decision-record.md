@@ -1,7 +1,7 @@
 ---
 title: Sáu tháng sau, ai nhớ vì sao chọn Kafka?
-track: foundation
-order: 5
+track: architecture
+order: 9
 pattern: ADR
 level: Cơ bản
 scenario: Người thiết kế đã nghỉ, cả nhóm không dám bỏ một thành phần vì không biết nó ở đó để làm gì.

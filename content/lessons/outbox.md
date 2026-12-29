@@ -1,7 +1,7 @@
 ---
 title: Đơn đã lưu, email không bao giờ tới
 track: data
-order: 2
+order: 6
 pattern: Transactional outbox
 level: Nâng cao
 scenario: Hệ thống lưu đơn hàng rồi gửi sự kiện sang broker, thỉnh thoảng một trong hai bị mất.

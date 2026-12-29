@@ -1,7 +1,7 @@
 ---
 title: Vừa đổi tên xong, tải lại thấy tên cũ
 track: data
-order: 3
+order: 4
 pattern: Đọc lại thứ mình vừa ghi
 level: Trung cấp
 scenario: Người dùng sửa hồ sơ, bấm lưu, trang tải lại hiện tên cũ nên họ bấm lưu thêm ba lần.

@@ -1,7 +1,7 @@
 ---
 title: Cho AI tự sửa code mà không mất ngủ
 track: ops
-order: 4
+order: 9
 pattern: Rào chắn cho AI agent
 level: Trung cấp
 scenario: Cả nhóm dùng AI viết code hằng ngày, và có người vừa để nó chạy lệnh trên database thật.

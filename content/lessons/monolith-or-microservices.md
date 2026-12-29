@@ -1,6 +1,6 @@
 ---
 title: Đừng tách microservices chỉ vì code rối
-track: foundation
+track: architecture
 order: 2
 pattern: Modular monolith
 level: Cơ bản
