@@ -6,7 +6,11 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "bun test",
+    "check": "bun scripts/cli.ts check",
+    "add": "bun scripts/cli.ts add",
+    "new": "bun scripts/cli.ts new"
   },
   "dependencies": {
     "react": "^19.3.0",
