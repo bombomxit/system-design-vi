@@ -4,11 +4,11 @@ type MapNode = { id: NodeId; label: string; role: string; wide: [number, number]
 
 /** Tọa độ tính theo phần trăm khung: `wide` cho màn rộng, `narrow` cho điện thoại. */
 export const nodes: MapNode[] = [
-  { id: 'client', label: 'Khách', role: 'Trình duyệt', wide: [10, 50], narrow: [50, 8] },
-  { id: 'api', label: 'API', role: 'Máy chủ', wide: [35, 50], narrow: [50, 31] },
+  { id: 'client', label: 'Khách', role: 'Trình duyệt', wide: [10, 50], narrow: [38, 8] },
+  { id: 'api', label: 'API', role: 'Máy chủ', wide: [35, 50], narrow: [38, 31] },
   { id: 'cache', label: 'Redis', role: 'Cache', wide: [62, 16], narrow: [17, 56] },
   { id: 'db', label: 'Postgres', role: 'Database', wide: [62, 50], narrow: [50, 56] },
-  { id: 'broker', label: 'Kafka', role: 'Hàng đợi', wide: [88, 33], narrow: [50, 81] },
+  { id: 'broker', label: 'Kafka', role: 'Hàng đợi', wide: [88, 33], narrow: [38, 81] },
   { id: 'worker', label: 'Worker', role: 'Việc nền', wide: [88, 67], narrow: [83, 81] },
   { id: 'pay', label: 'Thanh toán', role: 'Bên ngoài', wide: [62, 84], narrow: [83, 56] },
   { id: 'partner', label: 'Đối tác', role: 'Báo giá', wide: [35, 88], narrow: [83, 31] },
