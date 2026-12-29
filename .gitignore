@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.DS_Store
+*.local
+*.tsbuildinfo
+# Link riêng, không đưa lên trang công khai
+content/private-links.txt
