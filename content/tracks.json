@@ -1,0 +1,7 @@
+[
+  { "id": "foundation", "title": "Tư duy nền tảng", "description": "Hỏi đúng câu trước khi chọn công nghệ.", "light": "#925800", "dark": "#f5bd4f" },
+  { "id": "scale", "title": "Chịu tải", "description": "Khi người dùng tăng mà hệ thống đứng yên.", "light": "#1f62d6", "dark": "#74a9ff" },
+  { "id": "data", "title": "Dữ liệu", "description": "Giữ số liệu đúng khi nhiều người cùng ghi.", "light": "#8440c9", "dark": "#c29bff" },
+  { "id": "reliability", "title": "Chống sập", "description": "Một chỗ hỏng không kéo cả hệ thống theo.", "light": "#c92f45", "dark": "#ff8591" },
+  { "id": "ops", "title": "Vận hành", "description": "Đưa lên production và ngủ ngon.", "light": "#0e7c57", "dark": "#4fd1a1" }
+]
