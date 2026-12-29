@@ -2,7 +2,7 @@
 title: Mỗi lần deploy, vài khách thấy lỗi 502
 track: ops
 order: 2
-pattern: Tắt êm và health check
+pattern: Graceful shutdown và health check
 level: Trung cấp
 scenario: Deploy giữa giờ, chỉ vài giây. Lần nào cũng có mươi khách báo lỗi, và một đơn trừ tiền mà không lưu.
 symptom: Cứ deploy là có lỗi thoáng qua

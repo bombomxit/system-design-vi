@@ -2,7 +2,7 @@
 title: Ghi thành công rồi, đọc lại ra giá trị cũ
 track: data
 order: 12
-pattern: Quorum
+pattern: Quorum và CAP
 level: Nâng cao
 scenario: Dữ liệu có ba bản sao. Ghi vào một bản rồi báo xong. Lần đọc sau rơi vào bản chưa kịp cập nhật.
 symptom: Database nhiều bản sao trả về dữ liệu cũ

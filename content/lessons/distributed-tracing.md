@@ -2,7 +2,7 @@
 title: Khách báo lỗi, tám service, log ở đâu?
 track: reliability
 order: 7
-pattern: Truy vết phân tán
+pattern: Distributed tracing
 level: Trung cấp
 scenario: Khách nói "lúc nãy bấm đặt hàng bị lỗi". Bạn mở tám cửa sổ log và so giờ bằng mắt.
 symptom: Không ghép được log của một yêu cầu đi qua nhiều service

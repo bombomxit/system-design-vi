@@ -2,7 +2,7 @@
 title: Thêm một ô nhập liệu, sửa bốn tầng
 track: architecture
 order: 3
-pattern: Kiến trúc phân lớp
+pattern: Layered (phân lớp)
 level: Cơ bản
 scenario: Khách muốn thêm ô "ghi chú giao hàng". Bạn sửa giao diện, controller, service, repository rồi mới tới bảng.
 symptom: Thay đổi nhỏ mà tầng nào cũng phải sửa

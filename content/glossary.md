@@ -23,7 +23,7 @@ Thêm một dòng theo mẫu `- **ADR**: Trang ghi một quyết định kiến 
 - **Connection pool**: Nhóm kết nối database mở sẵn, dùng xong trả lại cho người khác dùng.
 - **Consistent hashing**: Cách chia khóa sao cho thêm một máy chỉ phải chuyển một phần nhỏ.
 - **Contract test**: Bên gọi viết ra mình cần gì, bên được gọi chạy bản đó trong CI.
-- **Luật Conway**: Quy luật nói hệ thống thường có hình dạng giống cách các nhóm nói chuyện với nhau.
+- **Định luật Conway**: Quy luật nói hệ thống thường có hình dạng giống cách các nhóm nói chuyện với nhau.
 - **CQRS**: Tách phần ghi và phần đọc thành hai mô hình khác nhau.
 - **Dead letter queue**: Nơi để riêng những việc thử mãi không được, chờ người xem.
 - **Event sourcing**: Lưu từng thay đổi thành một dòng không sửa, trạng thái là kết quả cộng lại.

@@ -2,7 +2,7 @@
 title: Rút gọn link: tính trước, vẽ sau
 track: design
 order: 2
-pattern: Ước lượng tải
+pattern: Rút gọn link
 level: Cơ bản
 scenario: Trường đại học cần rút gọn hàng triệu link tuyển sinh, in lên tờ rơi và gửi qua tin nhắn.
 symptom: Chưa biết bắt đầu thiết kế từ đâu

@@ -2,7 +2,7 @@
 title: Người có hai triệu người theo dõi vừa đăng bài
 track: design
 order: 5
-pattern: Fan-out
+pattern: Bảng tin (fan-out)
 level: Nâng cao
 scenario: Bình thường đăng bài mất 50 ms. Một ca sĩ đăng, hàng đợi dồn hai triệu việc và mọi người khác chờ theo.
 symptom: Bảng tin nhanh với người thường, nghẽn khi người nổi tiếng đăng

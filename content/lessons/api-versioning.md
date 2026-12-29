@@ -2,7 +2,7 @@
 title: App cũ trên máy khách không chịu cập nhật
 track: microservices
 order: 11
-pattern: Phiên bản API
+pattern: API versioning
 level: Trung cấp
 scenario: API đổi cách trả địa chỉ. Web chạy tốt, còn 18% khách dùng app cũ thì trắng màn hình.
 symptom: Đổi API là app cũ hỏng

@@ -2,7 +2,7 @@
 title: Hai database cùng nghĩ mình là máy chính
 track: data
 order: 11
-pattern: Failover và fencing
+pattern: Failover và split brain
 level: Nâng cao
 scenario: Mạng chập chờn 40 giây. Máy phụ tự lên làm chính. Máy chính cũ vẫn sống và vẫn nhận ghi.
 symptom: Sau khi chuyển máy, dữ liệu lệch hoặc mất vài đơn

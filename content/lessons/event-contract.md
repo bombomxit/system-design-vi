@@ -2,7 +2,7 @@
 title: Đổi tên một trường, ba service chết lặng
 track: microservices
 order: 6
-pattern: Hợp đồng sự kiện
+pattern: Event contract
 level: Trung cấp
 scenario: Trường `total` trong sự kiện đổi thành `amount`. Ba bên nghe không báo lỗi, chỉ ghi số 0 suốt hai ngày.
 symptom: Đổi nội dung sự kiện mà không biết ai bị ảnh hưởng

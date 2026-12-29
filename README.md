@@ -1,130 +1,132 @@
 # System Design tiếng Việt
 
-Học system design, kiến trúc phần mềm và microservices từ những sự cố hay gặp: Redis chết giờ cao điểm, khách bị trừ tiền hai lần, đổi tên một cột làm sập trang. Mỗi bài đọc khoảng hai phút, có sơ đồ, bảng được và mất, câu hỏi tự kiểm tra.
+Trang tra cứu system design, kiến trúc phần mềm và microservices. Cần gì thì gõ tìm, hoặc mở thẳng một mục theo sách, theo môn. Bài nào cũng đọc riêng được trong khoảng hai phút: chuyện gì hỏng, cách làm, được gì và mất gì.
 
 **[Mở trang học](https://bombomxit.github.io/system-design-vi/)**
 
-[![Bấm tắt Redis, sơ đồ cho thấy API, Postgres và khách bị ảnh hưởng](docs/man-hinh.png)](https://bombomxit.github.io/system-design-vi/)
+[![Trang tra cứu: ô tìm kiếm, năm cuốn sách và danh sách bài theo từng môn](docs/man-hinh.png)](https://bombomxit.github.io/system-design-vi/)
 
-*A free Vietnamese system design course. Every lesson starts from an incident. Click a component on the home page to switch it off and see what breaks.*
+*A free Vietnamese system design reference. Search it, or open any topic by book or by subject. Every page starts from an incident and stands on its own.*
 
 ## Có gì trong này
 
-- **Sơ đồ bấm được:** tắt một khối, xem khách gặp chuyện gì và đọc cách chữa.
-- **Học theo sách:** đang đọc cuốn nào thì chọn cuốn đó, mỗi chủ đề có bài ngắn đi kèm.
+- **Tìm mọi thứ một chỗ:** gõ tên pattern hoặc chuyện đang gặp, không cần dấu.
+- **Tra theo sách:** chọn cuốn đang đọc, mở thẳng chủ đề cần xem.
+- **Tra theo môn:** kiến trúc, microservices, dữ liệu, chịu tải, bảo mật và vận hành.
 - **Tra theo triệu chứng:** tìm dòng giống chuyện bạn đang gặp, ra pattern nên xem.
+- **Sơ đồ bấm được:** tắt một khối, xem khách gặp chuyện gì và đọc cách chữa.
 - **Kho link:** nguồn gốc đáng đọc, đã lọc trùng.
-- **Không cần tài khoản:** tiến độ lưu trên trình duyệt của bạn.
+- **Không cần tài khoản:** dấu “đã đọc” lưu trên trình duyệt của bạn.
 
 ## Các bài học
 
 <!-- bai-hoc -->
 **Kiến trúc phần mềm**
 
-- [Sếp bảo "phải nhanh", nhanh là bao nhiêu?](content/lessons/quality-attributes.md) (Đặc tính kiến trúc)
-- [Đừng tách microservices chỉ vì code rối](content/lessons/monolith-or-microservices.md) (Modular monolith)
-- [Thêm một ô nhập liệu, sửa bốn tầng](content/lessons/layered-architecture.md) (Kiến trúc phân lớp)
-- [Sửa một dòng, vỡ năm chỗ](content/lessons/coupling.md) (Coupling và cohesion)
-- [Mỗi khách một kiểu, code toàn if](content/lessons/plugin-architecture.md) (Microkernel)
-- [Muốn tách ra, mà đội chỉ có sáu người](content/lessons/service-based.md) (Service-based)
-- [Mở bán vé lúc 10 giờ, database chết lúc 10 giờ 01](content/lessons/space-based.md) (Space-based)
-- [Cả đội cãi nhau nên dùng kiến trúc nào](content/lessons/choose-style.md) (Chọn kiểu kiến trúc)
-- [Sáu tháng sau, ai nhớ vì sao chọn Kafka?](content/lessons/decision-record.md) (ADR)
-- [Luật có trong wiki, code thì vẫn sai](content/lessons/fitness-function.md) (Fitness function)
-- [Ai cũng thấy chỗ sẽ sập, không ai nói ra](content/lessons/risk-storming.md) (Risk storming)
-- [Sơ đồ ai cũng gật, mỗi người hiểu một kiểu](content/lessons/architecture-diagram.md) (C4 model)
-- [Ba nhóm làm ra đúng ba service](content/lessons/conway-law.md) (Định luật Conway)
+- [Đặc tính kiến trúc](content/lessons/quality-attributes.md): Sếp bảo "phải nhanh", nhanh là bao nhiêu?
+- [Modular monolith](content/lessons/monolith-or-microservices.md): Đừng tách microservices chỉ vì code rối
+- [Layered (phân lớp)](content/lessons/layered-architecture.md): Thêm một ô nhập liệu, sửa bốn tầng
+- [Coupling và cohesion](content/lessons/coupling.md): Sửa một dòng, vỡ năm chỗ
+- [Microkernel (plugin)](content/lessons/plugin-architecture.md): Mỗi khách một kiểu, code toàn if
+- [Service-based](content/lessons/service-based.md): Muốn tách ra, mà đội chỉ có sáu người
+- [Space-based](content/lessons/space-based.md): Mở bán vé lúc 10 giờ, database chết lúc 10 giờ 01
+- [Chọn kiểu kiến trúc](content/lessons/choose-style.md): Cả đội cãi nhau nên dùng kiến trúc nào
+- [ADR (ghi quyết định)](content/lessons/decision-record.md): Sáu tháng sau, ai nhớ vì sao chọn Kafka?
+- [Fitness function](content/lessons/fitness-function.md): Luật có trong wiki, code thì vẫn sai
+- [Risk storming](content/lessons/risk-storming.md): Ai cũng thấy chỗ sẽ sập, không ai nói ra
+- [C4 model](content/lessons/architecture-diagram.md): Sơ đồ ai cũng gật, mỗi người hiểu một kiểu
+- [Định luật Conway](content/lessons/conway-law.md): Ba nhóm làm ra đúng ba service
 
 **Microservices**
 
-- [Cắt service ở đâu cho khỏi dính nhau](content/lessons/service-boundaries.md) (Bounded context)
-- [Thay hệ thống cũ mà không phải tắt máy](content/lessons/strangler-fig.md) (Strangler fig)
-- [Tách tám service, vẫn phải deploy cùng lúc](content/lessons/distributed-monolith.md) (Monolith phân tán)
-- [Đặt một đơn, chờ năm service trả lời](content/lessons/sync-or-async.md) (Đồng bộ hay bất đồng bộ)
-- [Đổi tên một cột, đội khác gọi điện](content/lessons/shared-database.md) (Mỗi service một database)
-- [Đổi tên một trường, ba service chết lặng](content/lessons/event-contract.md) (Hợp đồng sự kiện)
-- [Đơn kẹt ở đâu, không ai trả lời được](content/lessons/orchestration-choreography.md) (Điều phối hay tự phối hợp)
-- [App điện thoại gọi 12 API để mở một màn hình](content/lessons/api-gateway-bff.md) (Gateway và BFF)
-- [Một trang sản phẩm gọi bảy service](content/lessons/api-composition.md) (Gộp API)
-- [Hệ thống cũ gọi khách hàng là "KH_LOAI_2"](content/lessons/anti-corruption-layer.md) (Anti-corruption layer)
-- [App cũ trên máy khách không chịu cập nhật](content/lessons/api-versioning.md) (Phiên bản API)
-- [Service đổi địa chỉ mỗi lần khởi động](content/lessons/service-discovery.md) (Service discovery)
-- [Mỗi service tự viết cách thử lại một kiểu](content/lessons/service-mesh.md) (Sidecar và service mesh)
-- [Năm nhóm sửa chung một trang web](content/lessons/micro-frontend.md) (Micro frontend)
+- [Bounded context](content/lessons/service-boundaries.md): Cắt service ở đâu cho khỏi dính nhau
+- [Strangler fig](content/lessons/strangler-fig.md): Thay hệ thống cũ mà không phải tắt máy
+- [Distributed monolith](content/lessons/distributed-monolith.md): Tách tám service, vẫn phải deploy cùng lúc
+- [Sync hay async](content/lessons/sync-or-async.md): Đặt một đơn, chờ năm service trả lời
+- [Database per service](content/lessons/shared-database.md): Đổi tên một cột, đội khác gọi điện
+- [Event contract](content/lessons/event-contract.md): Đổi tên một trường, ba service chết lặng
+- [Orchestration và choreography](content/lessons/orchestration-choreography.md): Đơn kẹt ở đâu, không ai trả lời được
+- [API gateway và BFF](content/lessons/api-gateway-bff.md): App điện thoại gọi 12 API để mở một màn hình
+- [API composition](content/lessons/api-composition.md): Một trang sản phẩm gọi bảy service
+- [Anti-corruption layer](content/lessons/anti-corruption-layer.md): Hệ thống cũ gọi khách hàng là "KH_LOAI_2"
+- [API versioning](content/lessons/api-versioning.md): App cũ trên máy khách không chịu cập nhật
+- [Service discovery](content/lessons/service-discovery.md): Service đổi địa chỉ mỗi lần khởi động
+- [Sidecar và service mesh](content/lessons/service-mesh.md): Mỗi service tự viết cách thử lại một kiểu
+- [Micro frontend](content/lessons/micro-frontend.md): Năm nhóm sửa chung một trang web
 
 **Bài toán hay gặp**
 
-- [Phỏng vấn 45 phút, phút thứ hai đã vẽ Kafka](content/lessons/interview-frame.md) (Khung trả lời phỏng vấn)
-- [Rút gọn link: tính trước, vẽ sau](content/lessons/url-shortener.md) (Ước lượng tải)
-- [Một khách gọi API 5.000 lần mỗi phút](content/lessons/rate-limiter.md) (Rate limiter)
-- [Bốn máy cùng sinh ra đơn số 10001](content/lessons/unique-id.md) (Sinh ID phân tán)
-- [Người có hai triệu người theo dõi vừa đăng bài](content/lessons/news-feed.md) (Fan-out)
-- [Tin nhắn tới lộn xộn, có tin mất hẳn](content/lessons/chat.md) (Chat thời gian thực)
-- [Khách nhận năm thông báo giống hệt nhau lúc 3 giờ sáng](content/lessons/notification.md) (Hệ thống thông báo)
-- [Gõ một chữ, database chạy một truy vấn](content/lessons/autocomplete.md) (Gợi ý tìm kiếm)
-- [Con bot lấy tin làm sập trang người ta](content/lessons/web-crawler.md) (Web crawler)
-- [Sửa một chữ, tải lại cả file 2 GB](content/lessons/file-sync.md) (Đồng bộ file)
-- [Tải video 800 MB mà không treo trình duyệt](content/lessons/video-pipeline.md) (Pipes and filters)
+- [Khung trả lời phỏng vấn](content/lessons/interview-frame.md): Phỏng vấn 45 phút, phút thứ hai đã vẽ Kafka
+- [Rút gọn link](content/lessons/url-shortener.md): Rút gọn link: tính trước, vẽ sau
+- [Rate limiter](content/lessons/rate-limiter.md): Một khách gọi API 5.000 lần mỗi phút
+- [Sinh ID phân tán](content/lessons/unique-id.md): Bốn máy cùng sinh ra đơn số 10001
+- [Bảng tin (fan-out)](content/lessons/news-feed.md): Người có hai triệu người theo dõi vừa đăng bài
+- [Chat thời gian thực](content/lessons/chat.md): Tin nhắn tới lộn xộn, có tin mất hẳn
+- [Hệ thống thông báo](content/lessons/notification.md): Khách nhận năm thông báo giống hệt nhau lúc 3 giờ sáng
+- [Gợi ý tìm kiếm (autocomplete)](content/lessons/autocomplete.md): Gõ một chữ, database chạy một truy vấn
+- [Web crawler](content/lessons/web-crawler.md): Con bot lấy tin làm sập trang người ta
+- [Đồng bộ file](content/lessons/file-sync.md): Sửa một chữ, tải lại cả file 2 GB
+- [Xử lý video (pipes and filters)](content/lessons/video-pipeline.md): Tải video 800 MB mà không treo trình duyệt
 
 **Chịu tải**
 
-- [Thêm máy chủ thứ hai, khách bị đăng xuất liên tục](content/lessons/stateless-servers.md) (Máy chủ không giữ trạng thái)
-- [Redis chết lúc 9 giờ sáng, database chết theo](content/lessons/cache-aside.md) (Cache-aside)
-- [Deploy xong, khách vẫn thấy bản cũ](content/lessons/cdn-cache.md) (CDN và cache trình duyệt)
-- [Hàng đợi dài thêm từng phút, không ngắn lại](content/lessons/queue-backpressure.md) (Backpressure)
-- [Đã bật tự thêm máy, vẫn sập lúc 9 giờ](content/lessons/autoscaling.md) (Autoscaling)
-- [Chia mười máy mà một máy vẫn cháy](content/lessons/hot-partition.md) (Sharding)
-- [Thêm một máy cache, 80% dữ liệu phải nạp lại](content/lessons/consistent-hashing.md) (Consistent hashing)
+- [Stateless server](content/lessons/stateless-servers.md): Thêm máy chủ thứ hai, khách bị đăng xuất liên tục
+- [Cache-aside](content/lessons/cache-aside.md): Redis chết lúc 9 giờ sáng, database chết theo
+- [CDN và cache trình duyệt](content/lessons/cdn-cache.md): Deploy xong, khách vẫn thấy bản cũ
+- [Backpressure](content/lessons/queue-backpressure.md): Hàng đợi dài thêm từng phút, không ngắn lại
+- [Autoscaling](content/lessons/autoscaling.md): Đã bật tự thêm máy, vẫn sập lúc 9 giờ
+- [Sharding và hot partition](content/lessons/hot-partition.md): Chia mười máy mà một máy vẫn cháy
+- [Consistent hashing](content/lessons/consistent-hashing.md): Thêm một máy cache, 80% dữ liệu phải nạp lại
 
 **Dữ liệu**
 
-- [Nhét hết vào một cột JSON, giờ không lọc nổi](content/lessons/data-model.md) (Bảng hay tài liệu)
-- [Đã có index mà truy vấn vẫn mất 4 giây](content/lessons/postgres-index.md) (Index nhiều cột)
-- [Database báo "too many clients"](content/lessons/connection-pool.md) (Bộ gom kết nối)
-- [Vừa đổi tên xong, tải lại thấy tên cũ](content/lessons/replication-lag.md) (Đọc lại thứ mình vừa ghi)
-- [Hai người cùng đặt được một phòng họp](content/lessons/write-skew.md) (Ràng buộc trong database)
-- [Đơn đã lưu, email không bao giờ tới](content/lessons/outbox.md) (Transactional outbox)
-- [Đã trả tiền vé, khách sạn báo hết phòng](content/lessons/booking-saga.md) (Saga)
-- [Tin "đã hủy" tới trước tin "đã tạo"](content/lessons/message-ordering.md) (Thứ tự tin nhắn)
-- [Mở báo cáo là trang bán hàng đứng](content/lessons/cqrs.md) (CQRS)
-- [Số dư sai, không ai biết sai từ hôm nào](content/lessons/event-sourcing.md) (Event sourcing)
-- [Hai database cùng nghĩ mình là máy chính](content/lessons/failover-split-brain.md) (Failover và fencing)
-- [Ghi thành công rồi, đọc lại ra giá trị cũ](content/lessons/quorum.md) (Quorum)
-- [Bản sửa mới hơn lại bị bản cũ đè](content/lessons/clock-skew.md) (Đồng hồ lệch)
-- [Chọn database theo bài so sánh trên mạng](content/lessons/storage-engine.md) (B-tree, LSM và lưu theo cột)
-- [Tính sai doanh thu suốt ba tuần, giờ tính lại sao?](content/lessons/replay-stream.md) (Batch và stream)
+- [Bảng SQL hay JSON](content/lessons/data-model.md): Nhét hết vào một cột JSON, giờ không lọc nổi
+- [Index trong Postgres](content/lessons/postgres-index.md): Đã có index mà truy vấn vẫn mất 4 giây
+- [Connection pool](content/lessons/connection-pool.md): Database báo "too many clients"
+- [Replication lag](content/lessons/replication-lag.md): Vừa đổi tên xong, tải lại thấy tên cũ
+- [Write skew và ràng buộc](content/lessons/write-skew.md): Hai người cùng đặt được một phòng họp
+- [Transactional outbox](content/lessons/outbox.md): Đơn đã lưu, email không bao giờ tới
+- [Saga](content/lessons/booking-saga.md): Đã trả tiền vé, khách sạn báo hết phòng
+- [Thứ tự message](content/lessons/message-ordering.md): Tin "đã hủy" tới trước tin "đã tạo"
+- [CQRS](content/lessons/cqrs.md): Mở báo cáo là trang bán hàng đứng
+- [Event sourcing](content/lessons/event-sourcing.md): Số dư sai, không ai biết sai từ hôm nào
+- [Failover và split brain](content/lessons/failover-split-brain.md): Hai database cùng nghĩ mình là máy chính
+- [Quorum và CAP](content/lessons/quorum.md): Ghi thành công rồi, đọc lại ra giá trị cũ
+- [Clock skew (đồng hồ lệch)](content/lessons/clock-skew.md): Bản sửa mới hơn lại bị bản cũ đè
+- [B-tree, LSM và lưu theo cột](content/lessons/storage-engine.md): Chọn database theo bài so sánh trên mạng
+- [Batch và stream](content/lessons/replay-stream.md): Tính sai doanh thu suốt ba tuần, giờ tính lại sao?
 
 **Chống sập**
 
-- [Bấm trả tiền, màn hình quay mãi. Tiền đi chưa?](content/lessons/payments-retry.md) (Idempotency key)
-- [Một cú bấm thành 27 lời gọi](content/lessons/timeout-budget.md) (Hạn chờ và thử lại)
-- [Đối tác chậm 20 giây, cả trang của mình sập](content/lessons/circuit-breaker.md) (Circuit breaker)
-- [Đối tác vận chuyển chậm, trang đăng nhập cũng chết](content/lessons/bulkhead.md) (Vách ngăn)
-- [Một tin hỏng chặn cả hàng đợi](content/lessons/poison-message.md) (Dead letter queue)
-- [Khách kêu chậm, biểu đồ vẫn xanh](content/lessons/observability.md) (Bốn tín hiệu vàng)
-- [Khách báo lỗi, tám service, log ở đâu?](content/lessons/distributed-tracing.md) (Truy vết phân tán)
-- [Có máy dự phòng, tới lúc cần thì không chạy](content/lessons/chaos-drill.md) (Diễn tập sự cố)
-- [Có backup mỗi đêm, không khôi phục được](content/lessons/backup-restore.md) (Sao lưu và khôi phục)
+- [Idempotency key](content/lessons/payments-retry.md): Bấm trả tiền, màn hình quay mãi. Tiền đi chưa?
+- [Timeout và retry](content/lessons/timeout-budget.md): Một cú bấm thành 27 lời gọi
+- [Circuit breaker](content/lessons/circuit-breaker.md): Đối tác chậm 20 giây, cả trang của mình sập
+- [Bulkhead (vách ngăn)](content/lessons/bulkhead.md): Đối tác vận chuyển chậm, trang đăng nhập cũng chết
+- [Dead letter queue](content/lessons/poison-message.md): Một tin hỏng chặn cả hàng đợi
+- [Observability](content/lessons/observability.md): Khách kêu chậm, biểu đồ vẫn xanh
+- [Distributed tracing](content/lessons/distributed-tracing.md): Khách báo lỗi, tám service, log ở đâu?
+- [Chaos engineering](content/lessons/chaos-drill.md): Có máy dự phòng, tới lúc cần thì không chạy
+- [Backup và khôi phục](content/lessons/backup-restore.md): Có backup mỗi đêm, không khôi phục được
 
 **Bảo mật**
 
-- [Đổi số trên URL là xem được đơn của người khác](content/lessons/jwt-and-ownership.md) (Kiểm tra quyền trên dữ liệu)
-- [Nút "Đăng nhập với Google" đưa token cho ai?](content/lessons/oauth-login.md) (OAuth 2.0 và OpenID Connect)
-- [Mật khẩu database nằm trong git từ hai năm trước](content/lessons/secret-rotation.md) (Quản lý bí mật)
-- [Vào được mạng trong là gọi được mọi thứ](content/lessons/zero-trust.md) (Zero trust và mTLS)
-- [Công ty A mở lên thấy đơn của công ty B](content/lessons/multi-tenant.md) (Multi-tenant)
+- [JWT và quyền trên dữ liệu](content/lessons/jwt-and-ownership.md): Đổi số trên URL là xem được đơn của người khác
+- [OAuth 2.0 và OpenID Connect](content/lessons/oauth-login.md): Nút "Đăng nhập với Google" đưa token cho ai?
+- [Quản lý secret](content/lessons/secret-rotation.md): Mật khẩu database nằm trong git từ hai năm trước
+- [Zero trust và mTLS](content/lessons/zero-trust.md): Vào được mạng trong là gọi được mọi thứ
+- [Multi-tenant](content/lessons/multi-tenant.md): Công ty A mở lên thấy đơn của công ty B
 
 **Vận hành**
 
-- [Image 1,4 GB cho một trang web tĩnh](content/lessons/docker-image.md) (Multi-stage build)
-- [Mỗi lần deploy, vài khách thấy lỗi 502](content/lessons/graceful-shutdown.md) (Tắt êm và health check)
-- [Bản mới lỗi, 100% khách cùng thấy](content/lessons/canary-release.md) (Canary, blue-green, rolling)
-- [Muốn tắt một tính năng, phải deploy lại cả hệ thống](content/lessons/feature-flag.md) (Cờ tính năng)
-- [Đổi tên một cột, trang chết 10 phút](content/lessons/zero-downtime-migration.md) (Mở rộng rồi thu hẹp)
-- [Test xanh hết, ghép lại thì vỡ](content/lessons/contract-test.md) (Kiểm thử hợp đồng)
-- [Máy chủ này ai cài, cài những gì?](content/lessons/infrastructure-as-code.md) (Hạ tầng bằng code)
-- [Tạo một service mới mất ba tuần](content/lessons/golden-path.md) (Nền tảng nội bộ)
-- [Cho AI tự sửa code mà không mất ngủ](content/lessons/ai-agent-guardrails.md) (Rào chắn cho AI agent)
+- [Docker image](content/lessons/docker-image.md): Image 1,4 GB cho một trang web tĩnh
+- [Graceful shutdown và health check](content/lessons/graceful-shutdown.md): Mỗi lần deploy, vài khách thấy lỗi 502
+- [Canary, blue-green, rolling](content/lessons/canary-release.md): Bản mới lỗi, 100% khách cùng thấy
+- [Feature flag](content/lessons/feature-flag.md): Muốn tắt một tính năng, phải deploy lại cả hệ thống
+- [Migration không downtime](content/lessons/zero-downtime-migration.md): Đổi tên một cột, trang chết 10 phút
+- [Contract test](content/lessons/contract-test.md): Test xanh hết, ghép lại thì vỡ
+- [Infrastructure as code](content/lessons/infrastructure-as-code.md): Máy chủ này ai cài, cài những gì?
+- [Platform và golden path](content/lessons/golden-path.md): Tạo một service mới mất ba tuần
+- [Rào chắn cho AI agent](content/lessons/ai-agent-guardrails.md): Cho AI tự sửa code mà không mất ngủ
 <!-- /bai-hoc -->
 
 ## Thêm link

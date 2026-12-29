@@ -68,7 +68,7 @@ describe('đọc bài viết', () => {
   })
 })
 
-test('nội dung trong repo hợp lệ, sơ đồ trang chủ dẫn tới bài có thật', () => {
+test('nội dung trong repo hợp lệ, sơ đồ sự cố dẫn tới bài có thật', () => {
   const content = loadContent({ drafts: false })
   const ids = content.lessons.map(item => item.id)
   for (const track of content.tracks) expect(content.lessons.some(item => item.track === track.id)).toBe(true)

@@ -2,7 +2,7 @@
 title: Chia mười máy mà một máy vẫn cháy
 track: scale
 order: 6
-pattern: Sharding
+pattern: Sharding và hot partition
 level: Nâng cao
 scenario: Dữ liệu chia đều cho mười máy, nhưng một shop bán chạy làm riêng một máy chạm 100% CPU.
 symptom: Một máy quá tải, các máy khác rảnh

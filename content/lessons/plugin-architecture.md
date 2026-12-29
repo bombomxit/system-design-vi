@@ -2,7 +2,7 @@
 title: Mỗi khách một kiểu, code toàn if
 track: architecture
 order: 5
-pattern: Microkernel
+pattern: Microkernel (plugin)
 level: Trung cấp
 scenario: Phần mềm bán cho 30 khách. Trong hàm tính phí có 30 nhánh if, sửa cho khách này thì hỏng khách kia.
 symptom: Code đầy if theo tên khách hàng

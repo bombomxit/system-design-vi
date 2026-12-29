@@ -2,7 +2,7 @@
 title: Image 1,4 GB cho một trang web tĩnh
 track: ops
 order: 1
-pattern: Multi-stage build
+pattern: Docker image
 level: Cơ bản
 scenario: Mỗi lần sửa một chữ, CI cài lại toàn bộ thư viện và đẩy lên một image 1,4 GB.
 symptom: Build Docker chậm, image quá nặng

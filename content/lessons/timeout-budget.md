@@ -2,7 +2,7 @@
 title: Một cú bấm thành 27 lời gọi
 track: reliability
 order: 2
-pattern: Hạn chờ và thử lại
+pattern: Timeout và retry
 level: Trung cấp
 scenario: Database chậm. Ba tầng, tầng nào cũng thử ba lần. Mỗi cú bấm của khách dội xuống database 27 lần.
 symptom: Hệ thống đang yếu thì bị chính mình đánh sập

@@ -2,7 +2,7 @@
 title: Sáu tháng sau, ai nhớ vì sao chọn Kafka?
 track: architecture
 order: 9
-pattern: ADR
+pattern: ADR (ghi quyết định)
 level: Cơ bản
 scenario: Người thiết kế đã nghỉ, cả nhóm không dám bỏ một thành phần vì không biết nó ở đó để làm gì.
 symptom: Không ai nhớ vì sao làm vậy

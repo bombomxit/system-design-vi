@@ -15,7 +15,7 @@ function fail(message: string): never {
 }
 
 if (values.track && !tracks.some(track => track.id === values.track)) {
-  fail(`Không có tuyến "${values.track}". Đang có: ${tracks.map(track => track.id).join(', ')}`)
+  fail(`Không có môn "${values.track}". Đang có: ${tracks.map(track => track.id).join(', ')}`)
 }
 
 const decode = (text: string) => text
@@ -127,11 +127,11 @@ function check() {
   const content = loadContent({ drafts: true })
   const published = content.lessons.filter(lesson => !lesson.draft)
   const missing = Object.values(failures).filter(item => !published.some(lesson => lesson.id === item.lesson))
-  if (missing.length) fail(`Sơ đồ trang chủ dẫn tới bài không có: ${missing.map(item => item.lesson).join(', ')}`)
+  if (missing.length) fail(`Sơ đồ sự cố dẫn tới bài không có: ${missing.map(item => item.lesson).join(', ')}`)
 
   const list = content.tracks.map(track => {
     const items = published.filter(lesson => lesson.track === track.id)
-    return `**${track.title}**\n\n${items.map(item => `- [${item.title}](content/lessons/${item.id}.md) (${item.pattern})`).join('\n')}`
+    return `**${track.title}**\n\n${items.map(item => `- [${item.pattern}](content/lessons/${item.id}.md): ${item.title}`).join('\n')}`
   }).join('\n\n')
   const readme = readFileSync('README.md', 'utf8')
   const next = readme.replace(/(<!-- bai-hoc -->\n)[\s\S]*?(\n<!-- \/bai-hoc -->)/, (_, open, close) => open + list + close)

@@ -1,5 +1,6 @@
 [
   {
+    "id": "fosa",
     "title": "Fundamentals of Software Architecture",
     "author": "Mark Richards và Neal Ford",
     "url": "https://fundamentalsofsoftwarearchitecture.com/",
@@ -27,6 +28,7 @@
     ]
   },
   {
+    "id": "building-microservices",
     "title": "Building Microservices",
     "author": "Sam Newman",
     "url": "https://samnewman.io/books/building_microservices_2nd_edition/",
@@ -51,6 +53,7 @@
     ]
   },
   {
+    "id": "ddia",
     "title": "Designing Data-Intensive Applications",
     "author": "Martin Kleppmann",
     "url": "https://dataintensive.net/",
@@ -71,6 +74,7 @@
     ]
   },
   {
+    "id": "interview",
     "title": "System Design Interview",
     "author": "Alex Xu",
     "url": "https://bytebytego.com/",
@@ -94,6 +98,7 @@
     ]
   },
   {
+    "id": "patterns",
     "title": "Danh mục pattern microservices",
     "author": "Chris Richardson",
     "url": "https://microservices.io/patterns/",

@@ -2,7 +2,7 @@
 title: Đổi tên một cột, trang chết 10 phút
 track: ops
 order: 5
-pattern: Mở rộng rồi thu hẹp
+pattern: Migration không downtime
 level: Trung cấp
 scenario: Migration đổi cột phone thành phone_number chạy xong, bản code cũ vẫn đang phục vụ khách thì lỗi hàng loạt.
 symptom: Deploy kèm đổi bảng làm trang lỗi

@@ -2,7 +2,7 @@
 title: Nhét hết vào một cột JSON, giờ không lọc nổi
 track: data
 order: 1
-pattern: Bảng hay tài liệu
+pattern: Bảng SQL hay JSON
 level: Cơ bản
 scenario: Mỗi loại sản phẩm có thuộc tính riêng nên đội lưu hết vào một cột JSON. Nửa năm sau, "lọc theo giá" mất 6 giây và có giá ghi bằng chữ.
 symptom: Không biết nên lưu thành cột, thành JSON hay sang MongoDB

@@ -2,7 +2,7 @@
 title: Tách tám service, vẫn phải deploy cùng lúc
 track: microservices
 order: 3
-pattern: Monolith phân tán
+pattern: Distributed monolith
 level: Trung cấp
 scenario: Mỗi lần ra bản mới, tám service phải lên đúng thứ tự trong một đêm. Lùi một cái thì cả tám cùng lùi.
 symptom: Các service phải deploy cùng nhau, đúng thứ tự

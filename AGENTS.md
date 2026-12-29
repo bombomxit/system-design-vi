@@ -1,12 +1,14 @@
 # System Design tiếng Việt
 
-Trang học tĩnh, chạy trên GitHub Pages. Nội dung là Markdown và JSON trong `content/`, được đọc lúc build.
+Trang tra cứu tĩnh, chạy trên GitHub Pages. Nội dung là Markdown và JSON trong `content/`, được đọc lúc build.
+
+Người đọc vào để tra, không học từ đầu tới cuối. Đừng thêm lộ trình, nút “bài tiếp theo”, phần trăm hoàn thành hay bài phải học trước. Mỗi bài phải đọc riêng được.
 
 ## Khi được nhờ thêm link hoặc thêm bài
 
-1. Có danh sách link: chạy `bun run add <link hoặc file>`, thêm `--track` nếu biết tuyến. Lệnh tự bỏ trùng. Sau đó thêm `note` một câu cho link mới trong `content/resources.json`.
+1. Có danh sách link: chạy `bun run add <link hoặc file>`, thêm `--track` nếu biết môn. Lệnh tự bỏ trùng. Sau đó thêm `note` một câu cho link mới trong `content/resources.json`.
 2. Cần bài mới: tìm trong `content/lessons/` trước. Chủ đề đã có thì bổ sung vào bài cũ, đừng tạo bài thứ hai.
-3. Chưa có thì `bun run new "Tên bài" --track <tuyến>`, viết theo [CONTRIBUTING.md](CONTRIBUTING.md), rồi xóa `draft: true`.
+3. Chưa có thì `bun run new "Tên bài" --track <môn>`, viết theo [CONTRIBUTING.md](CONTRIBUTING.md), rồi xóa `draft: true`.
 4. Bài mới khớp với chủ đề nào trong `content/books.json` thì ghi tên bài vào đó, để trang "Theo sách" có bài đi kèm.
 5. Chạy `bun run check && bun test && bun run build`. Lệnh `check` tự cập nhật danh sách bài trong README.
 
@@ -21,5 +23,5 @@ Trang học tĩnh, chạy trên GitHub Pages. Nội dung là Markdown và JSON t
 - `scripts/content.ts`: đọc và kiểm tra nội dung, vẽ sơ đồ `flow`, so link trùng.
 - `scripts/cli.ts`: các lệnh `add`, `new`, `check`.
 - `vite.config.ts`: đưa nội dung vào trang qua `virtual:content`.
-- `src/App.tsx`: các trang, đường dẫn dạng `#/bai/<ten-bai>`.
-- `src/SystemMap.tsx`, `src/system-map.ts`: sơ đồ bấm để tắt ở trang chủ.
+- `src/App.tsx`: các trang. Đường dẫn: `#/bai/<ten-bai>`, `#/theo-sach/<id>`, `#/mon/<track>`, `#/tim/<chữ cần tìm>`.
+- `src/SystemMap.tsx`, `src/system-map.ts`: sơ đồ bấm để tắt ở trang `#/so-do`.
