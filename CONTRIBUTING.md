@@ -7,6 +7,7 @@ Toàn bộ nội dung nằm trong `content/`. Bạn không cần sửa code.
 | Bài học | `content/lessons/ten-bai.md`, tạo bằng `bun run new "Tên bài" --track data` |
 | Link | `content/resources.json`, thêm bằng `bun run add <link>` |
 | Thuật ngữ | `content/glossary.md`, mỗi từ một dòng |
+| Bài đi kèm một cuốn sách | `content/books.json`, chủ đề viết bằng lời của bạn rồi ghi tên các bài liên quan |
 | Tuyến học | `content/tracks.json`, mỗi tuyến có một màu cho nền sáng và một màu cho nền tối |
 
 ## Mẫu một bài
@@ -30,7 +31,7 @@ decision: Một câu chốt cách làm.
 ## Đọc thêm
 ```
 
-- `track`: `foundation`, `scale`, `data`, `reliability` hoặc `ops`.
+- `track`: `architecture`, `microservices`, `design`, `scale`, `data`, `reliability`, `security` hoặc `ops`.
 - `level`: `Cơ bản`, `Trung cấp` hoặc `Nâng cao`.
 - `symptom`: câu người ta sẽ gõ khi gặp chuyện, dùng cho trang "Đang gặp gì?".
 - Dẫn sang bài khác bằng tên file: `[saga](booking-saga.md)`.

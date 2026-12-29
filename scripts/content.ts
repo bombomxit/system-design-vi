@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { Marked } from 'marked'
-import type { Content, Lesson, Level, Question, Resource, Term, Track } from '../src/types'
+import type { Book, Content, Lesson, Level, Question, Resource, Term, Track } from '../src/types'
 
 export const contentDir = resolve('content')
 const lessonsDir = join(contentDir, 'lessons')
@@ -20,10 +20,11 @@ export function renderFlow(source: string): string {
     const cells = parts.map((part, index) => {
       if (index % 2) {
         const later = part === '~>'
-        return `<span class="flow-link${later ? ' later' : ''}" role="img" aria-label="${later ? 'chạy nền tới' : 'gọi tới'}"></span>`
+        // Mũi tên đi cùng khối phía sau, để khi xuống hàng nó không bị bỏ lại.
+        return `<span class="flow-step"><span class="flow-link${later ? ' later' : ''}" role="img" aria-label="${later ? 'chạy nền tới' : 'gọi tới'}"></span>`
       }
       const focus = part.startsWith('*')
-      return `<span class="flow-node${focus ? ' focus' : ''}">${escapeHtml(focus ? part.slice(1) : part)}</span>`
+      return `<span class="flow-node${focus ? ' focus' : ''}">${escapeHtml(focus ? part.slice(1) : part)}</span>${index ? '</span>' : ''}`
     })
     return `<div class="flow-row"><div class="flow-path">${cells.join('')}</div>${note ? `<p>${escapeHtml(note.trim())}</p>` : ''}</div>`
   })
@@ -153,7 +154,7 @@ const readJson = <T>(name: string) => JSON.parse(readFileSync(join(contentDir, n
 
 export function contentFiles(): string[] {
   return [
-    ...['tracks.json', 'resources.json', 'glossary.md'].map(name => join(contentDir, name)),
+    ...['tracks.json', 'resources.json', 'books.json', 'glossary.md'].map(name => join(contentDir, name)),
     ...readdirSync(lessonsDir).filter(name => name.endsWith('.md')).map(name => join(lessonsDir, name)),
   ]
 }
@@ -195,7 +196,14 @@ export function loadContent({ drafts }: { drafts: boolean }): Content {
     seen.set(key, url)
   }
 
+  const books = readJson<Book[]>('books.json')
+  for (const book of books) {
+    for (const id of book.topics.flatMap(topic => topic.lessons)) {
+      if (!lessonIds.has(id)) errors.push(`content/books.json: "${book.title}" dẫn tới bài "${id}" không có`)
+    }
+  }
+
   if (errors.length) throw new Error(`Nội dung có ${errors.length} lỗi:\n- ${errors.join('\n- ')}`)
   lessons.sort((a, b) => trackIds.indexOf(a.track) - trackIds.indexOf(b.track) || a.order - b.order)
-  return { tracks, lessons, glossary: parseGlossary(readFileSync(join(contentDir, 'glossary.md'), 'utf8')), resources }
+  return { tracks, lessons, glossary: parseGlossary(readFileSync(join(contentDir, 'glossary.md'), 'utf8')), resources, books }
 }

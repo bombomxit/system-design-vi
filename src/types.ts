@@ -26,4 +26,7 @@ export type Term = { term: string; meaning: string }
 
 export type Resource = { url: string; title: string; track?: string; lang?: 'vi' | 'en'; note?: string }
 
-export type Content = { tracks: Track[]; lessons: Lesson[]; glossary: Term[]; resources: Resource[] }
+/** Mỗi chủ đề viết bằng lời của mình, không chép tên chương. Mảng rỗng là chưa có bài. */
+export type Book = { title: string; author: string; url: string; note: string; topics: { title: string; lessons: string[] }[] }
+
+export type Content = { tracks: Track[]; lessons: Lesson[]; glossary: Term[]; resources: Resource[]; books: Book[] }

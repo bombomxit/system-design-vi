@@ -7,7 +7,8 @@ Trang học tĩnh, chạy trên GitHub Pages. Nội dung là Markdown và JSON t
 1. Có danh sách link: chạy `bun run add <link hoặc file>`, thêm `--track` nếu biết tuyến. Lệnh tự bỏ trùng. Sau đó thêm `note` một câu cho link mới trong `content/resources.json`.
 2. Cần bài mới: tìm trong `content/lessons/` trước. Chủ đề đã có thì bổ sung vào bài cũ, đừng tạo bài thứ hai.
 3. Chưa có thì `bun run new "Tên bài" --track <tuyến>`, viết theo [CONTRIBUTING.md](CONTRIBUTING.md), rồi xóa `draft: true`.
-4. Chạy `bun run check && bun test && bun run build`. Lệnh `check` tự cập nhật danh sách bài trong README.
+4. Bài mới khớp với chủ đề nào trong `content/books.json` thì ghi tên bài vào đó, để trang "Theo sách" có bài đi kèm.
+5. Chạy `bun run check && bun test && bun run build`. Lệnh `check` tự cập nhật danh sách bài trong README.
 
 ## Không được
 
